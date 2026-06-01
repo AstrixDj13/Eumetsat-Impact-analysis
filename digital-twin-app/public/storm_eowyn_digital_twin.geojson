@@ -1,0 +1,2061 @@
+{
+  "type": "FeatureCollection",
+  "name": "Storm_Eowyn_Digital_Twin_EventPins",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.5669,
+          52.1545
+        ]
+      },
+      "properties": {
+        "record_id": "m8uf0af",
+        "timestamp_utc": "2025-01-24T02:46:08Z",
+        "storm_phase": "red_warning_active",
+        "hours_from_landfall": -4.23,
+        "location": "Kerry",
+        "subreddit": "r/Scotland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": -0.0258,
+        "text_excerpt": "In Kerry Ireland , no power, nobody warned us about lightening, trees down everywhere. It’s very very windy. 🤣",
+        "permalink": "https://reddit.com/r/Scotland/comments/1i8i7xp/storm_éowyn_megathread/m8uf0af/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.3633,
+          53.9897
+        ]
+      },
+      "properties": {
+        "record_id": "m8v0bxi",
+        "timestamp_utc": "2025-01-24T04:59:21Z",
+        "storm_phase": "red_warning_active",
+        "hours_from_landfall": -2.01,
+        "location": "Cavan",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.5538,
+        "text_excerpt": "Haha... Is this for real ?.... Sure the storm hitting before then.  In Cavan, storm to hit at 6 too. It's been crazy since 3. ESB off now 30mins. Getting worse. Anyway hope you're tucked up in bed at ",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i7zy4c/anyone_elses_nonemergency_jobs_making_them_come/m8v0bxi/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "m8vjvg0",
+        "timestamp_utc": "2025-01-24T07:41:18Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 0.69,
+        "location": "Donegal",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.4874,
+        "text_excerpt": "Just hitting west Donegal now…. Right on schedule 🫣 No power. Not sure when it went off",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1i8o6q8/so_who_has_electricity/m8vjvg0/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m8vm54d",
+        "timestamp_utc": "2025-01-24T08:03:22Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 1.06,
+        "location": "Dublin",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1263,
+        "text_excerpt": "Same, we have power in Dublin 11 (for now). I've charged a few things and have a load of firewood but I'm not sure I'm adequately prepared for a power outage.",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8q0t3/does_anyone_still_have_power/m8vm54d/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4756,
+          51.8985
+        ]
+      },
+      "properties": {
+        "record_id": "m8vmou7",
+        "timestamp_utc": "2025-01-24T08:08:48Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 1.15,
+        "location": "Cork",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.4872,
+        "text_excerpt": "North Cork as well. No power since I first woke up at about 4am. Sounding like the worst has moved on but the occasional strong gust still.",
+        "permalink": "https://reddit.com/r/cork/comments/1i8qft2/storm_éowyn_aftermath_thread/m8vmou7/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "1i8r1jt",
+        "timestamp_utc": "2025-01-24T08:41:11Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 1.69,
+        "location": "Dublin",
+        "subreddit": "r/Dublin",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5362,
+        "text_excerpt": "Storm damage? Heard a few bangs around 6am... Just did a visual check around the house and there's a fair few bits of wood and garden stuff moved.  Looked out and the old felt flat roof appears to hav",
+        "permalink": "https://reddit.com/r/Dublin/comments/1i8r1jt/storm_damage/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.9301,
+          54.5973
+        ]
+      },
+      "properties": {
+        "record_id": "m8vrdox",
+        "timestamp_utc": "2025-01-24T08:56:54Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 1.95,
+        "location": "Belfast",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5574,
+        "text_excerpt": "The airport weather station just recorded 80mph winds in Belfast... As expected for that region. Multiple damage and power outages reported. Don't see that as exaggerated, once again...",
+        "permalink": "https://reddit.com/r/ireland/comments/1i7nnry/forecasting_storm_éowyn_please_take_care_this_is/m8vrdox/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m8vt6ne",
+        "timestamp_utc": "2025-01-24T09:15:40Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 2.26,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.4576,
+        "text_excerpt": "We moved from Dublin to a new building down the country. We moved in last April and had completely forgotten about power outages during our 7 years in Dublin.  Had 4 or 5 outages in the past year and ",
+        "permalink": "https://reddit.com/r/ireland/comments/1i78ama/status_red_wind_warning_issued/m8vt6ne/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.1883,
+          55.9533
+        ]
+      },
+      "properties": {
+        "record_id": "m8vuoh8",
+        "timestamp_utc": "2025-01-24T09:31:14Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 2.52,
+        "location": "Edinburgh",
+        "subreddit": "r/Scotland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree",
+          "InjuryDeath"
+        ],
+        "impact_count": 2,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8898,
+        "text_excerpt": "Yeah we still see the damage in Aberdeenshire, there's whole woods gone and fallen trees that still haven't been cleared up after Arwen. Folk died unfortunately.  Slightly annoying now because it felt",
+        "permalink": "https://reddit.com/r/Scotland/comments/1i8i7xp/storm_éowyn_megathread/m8vuoh8/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4694,
+          54.2697
+        ]
+      },
+      "properties": {
+        "record_id": "1i8rrib",
+        "timestamp_utc": "2025-01-24T09:37:21Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 2.62,
+        "location": "Sligo",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.9301,
+        "text_excerpt": "I've No Power But Kindle is Working, Can you recommend me an Irish book? I've been reading a lot of stories from primarily women's povs, so are there any modern, fun Irish books from men's perspective",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8rrib/ive_no_power_but_kindle_is_working_can_you/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4756,
+          51.8985
+        ]
+      },
+      "properties": {
+        "record_id": "m8vx6iv",
+        "timestamp_utc": "2025-01-24T09:57:14Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 2.95,
+        "location": "Cork",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": 0.0,
+        "text_excerpt": "In Cork City — I think we were relatively unscathed. Very few reports of power outages.",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8q0t3/does_anyone_still_have_power/m8vx6iv/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4756,
+          51.8985
+        ]
+      },
+      "properties": {
+        "record_id": "m8vylty",
+        "timestamp_utc": "2025-01-24T10:11:42Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 3.19,
+        "location": "Cork",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": -0.0423,
+        "text_excerpt": "East Cork no power ☹️",
+        "permalink": "https://reddit.com/r/cork/comments/1i8qft2/storm_éowyn_aftermath_thread/m8vylty/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0004,
+          54.1245
+        ]
+      },
+      "properties": {
+        "record_id": "m8w1au7",
+        "timestamp_utc": "2025-01-24T10:38:48Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 3.65,
+        "location": "Leitrim",
+        "subreddit": "r/ireland",
+        "primary_impact": "InjuryDeath",
+        "all_impacts": [
+          "InjuryDeath"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.6522,
+        "text_excerpt": "I have never heard anything like that wind before in my life and I'm in my 40s. Between 7am and 8am in Leitrim was terrifying, I thought my windows were going to come in at one stage. There's not a fe",
+        "permalink": "https://reddit.com/r/ireland/comments/1i78ama/status_red_wind_warning_issued/m8w1au7/",
+        "marker_color": "#9B0000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m8w2lcb",
+        "timestamp_utc": "2025-01-24T10:51:28Z",
+        "storm_phase": "peak_impact",
+        "hours_from_landfall": 3.86,
+        "location": "Galway",
+        "subreddit": "r/cork",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.6124,
+        "text_excerpt": "Oh we definitely did, relatives past Clifden way out west in Galway had a gust of 179km/h on their home weather station. Five huge oak trees came down and a lot of their roof slates 🫣",
+        "permalink": "https://reddit.com/r/cork/comments/1i8qft2/storm_éowyn_aftermath_thread/m8w2lcb/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m8w54vv",
+        "timestamp_utc": "2025-01-24T11:15:16Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 4.25,
+        "location": "Dublin",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3182,
+        "text_excerpt": "Just because Dublin didn’t get relatively poor conditions does not mean others didn’t. There are significant power outages, some may not be reconnected for days. It’s not all about Dublin sometimes",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8t1fm/another_storm_another_nothing_burger_for_dublin/m8w54vv/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m8wfqlu",
+        "timestamp_utc": "2025-01-24T12:40:34Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 5.68,
+        "location": "Dublin",
+        "subreddit": "r/Dublin",
+        "primary_impact": "TransportDisruption",
+        "all_impacts": [
+          "TransportDisruption"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.7747,
+        "text_excerpt": "Dublin bus suspended all services and have only resumed some routes in the last half hour (12pm)  Severe disruptions and delays  https://www.independent.ie/regionals/dublin/dublin-news/storm-eowyn-wha",
+        "permalink": "https://reddit.com/r/Dublin/comments/1i8uanv/bus/m8wfqlu/",
+        "marker_color": "#00B4D8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.9301,
+          54.5973
+        ]
+      },
+      "properties": {
+        "record_id": "m8wj5qy",
+        "timestamp_utc": "2025-01-24T13:03:29Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 6.06,
+        "location": "Belfast",
+        "subreddit": "r/Belfast",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": 0.0,
+        "text_excerpt": "https://preview.redd.it/7uxqouoywxee1.jpeg?width=4032&amp;format=pjpg&amp;auto=webp&amp;s=ea8f4a7028af58d2f7e2747fcf0148f73166fd27  I’m in East Belfast and haven’t experienced a power outage yet. 🤞🤞",
+        "permalink": "https://reddit.com/r/Belfast/comments/1i8s5z0/power_cuts/m8wj5qy/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m8wn7nx",
+        "timestamp_utc": "2025-01-24T13:28:45Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 6.48,
+        "location": "Dublin",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1707,
+        "text_excerpt": "Here in Dublin I do, which is both surprising but also not surprising as I've never had a power outage so far",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1i8o6q8/so_who_has_electricity/m8wn7nx/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.4853,
+          53.9252
+        ]
+      },
+      "properties": {
+        "record_id": "m8wo38a",
+        "timestamp_utc": "2025-01-24T13:34:01Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 6.57,
+        "location": "Louth",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree",
+          "RoofDamage"
+        ],
+        "impact_count": 2,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.631,
+        "text_excerpt": "Louth - roof slates down, 1 tree down and 2 damaged badly. And three messes on the kitchen floor, 1 from an angry cat  who wants to be outside, 2 from dogs who tried but couldn't hold it.",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1i8rjdt/damage_report/m8wo38a/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.9301,
+          54.5973
+        ]
+      },
+      "properties": {
+        "record_id": "m8x0xjs",
+        "timestamp_utc": "2025-01-24T14:45:35Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 7.76,
+        "location": "Belfast",
+        "subreddit": "r/northernireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.1977,
+        "text_excerpt": "No power loss here thankfully but several reported in East Belfast. Laptop battery is shot from keeping it 100% charge the last few years so I'd need to head into the office in town.",
+        "permalink": "https://reddit.com/r/northernireland/comments/1i8tyiz/any_excuses_to_get_the_day_off/m8x0xjs/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.6528,
+          54.3503
+        ]
+      },
+      "properties": {
+        "record_id": "m8xclza",
+        "timestamp_utc": "2025-01-24T15:42:48Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 8.71,
+        "location": "Armagh",
+        "subreddit": "r/northernireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.2263,
+        "text_excerpt": "I live in the city but am in the outskirts and on the footstep of the countryside. I believe my power outage has affected 1500 which is the biggest in Armagh City I believe.",
+        "permalink": "https://reddit.com/r/northernireland/comments/1i8y4rn/when_will_power_be_back_on/m8xclza/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1619,
+          52.4739
+        ]
+      },
+      "properties": {
+        "record_id": "m8xeyw9",
+        "timestamp_utc": "2025-01-24T15:53:53Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 8.9,
+        "location": "Tipperary",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3818,
+        "text_excerpt": "No power here in my village in Tipperary, No word on restore time either 😒  hopefully it will be back soon ,otherwise it will be a long night 😞",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8y8vp/is_your_power_back/m8xeyw9/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "1i8ylij",
+        "timestamp_utc": "2025-01-24T15:55:57Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 8.93,
+        "location": "Donegal",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5383,
+        "text_excerpt": "Help! Is the Phone Signal down in Donegal? Hi! Hope you are all weathering the storm okay. Can anyone in Donegal (Letterkenny area) tell me if the phone signal is down? I'm living abroad and trying to",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8ylij/help_is_the_phone_signal_down_in_donegal/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m8xg2to",
+        "timestamp_utc": "2025-01-24T15:59:03Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 8.98,
+        "location": "Galway",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": 0.0,
+        "text_excerpt": "Never went where I am.  Large tree down in my back garden though.  My brother is still without power in Galway.",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8y8vp/is_your_power_back/m8xg2to/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "m8xgn5h",
+        "timestamp_utc": "2025-01-24T16:01:41Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 9.03,
+        "location": "Donegal",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.7178,
+        "text_excerpt": "I have heard from someone in Mayo that the signal is very bad and the town has no power, so could be similar in Donegal.",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8ylij/help_is_the_phone_signal_down_in_donegal/m8xgn5h/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4756,
+          51.8985
+        ]
+      },
+      "properties": {
+        "record_id": "1i8zlzh",
+        "timestamp_utc": "2025-01-24T16:38:23Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 9.64,
+        "location": "Cork",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": 0.0,
+        "text_excerpt": "Cork traffic corps If you’re power isn’t back it’s just cause the esb are being pulled over by the guards on the esbs busiest day of the year",
+        "permalink": "https://reddit.com/r/cork/comments/1i8zlzh/cork_traffic_corps/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0447,
+          52.9808
+        ]
+      },
+      "properties": {
+        "record_id": "m8xr9an",
+        "timestamp_utc": "2025-01-24T16:50:27Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 9.84,
+        "location": "Wicklow",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5724,
+        "text_excerpt": "Seems we were very lucky in my area of Wicklow! A few trees down around the block but haven't heard of anything worse, no property damage or power outages even (afaik)",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1i8rjdt/damage_report/m8xr9an/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m8y8o4l",
+        "timestamp_utc": "2025-01-24T18:10:46Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 11.18,
+        "location": "Galway",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.296,
+        "text_excerpt": "Went to work to charge devices etc and get online. No power or coverage since 3am ish. East Galway",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1i8o6q8/so_who_has_electricity/m8y8o4l/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m8zczb2",
+        "timestamp_utc": "2025-01-24T21:20:24Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 14.34,
+        "location": "Galway",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8773,
+        "text_excerpt": "I’m in Galway city west, I’ve got no power and only a very patchy 4g signal. Power might be off in some areas for several days. There have been no reports of fatalities or major injuries to humans (on",
+        "permalink": "https://reddit.com/r/galway/comments/1i95hd9/american/m8zczb2/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.6267,
+          52.6638
+        ]
+      },
+      "properties": {
+        "record_id": "m8ztf09",
+        "timestamp_utc": "2025-01-24T22:39:48Z",
+        "storm_phase": "easing",
+        "hours_from_landfall": 15.66,
+        "location": "Limerick",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3595,
+        "text_excerpt": "Still no power since last night. County Limerick. Cold showers and candle light!",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8q0t3/does_anyone_still_have_power/m8ztf09/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0004,
+          54.1245
+        ]
+      },
+      "properties": {
+        "record_id": "m90o30x",
+        "timestamp_utc": "2025-01-25T01:25:20Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 18.42,
+        "location": "Leitrim",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1531,
+        "text_excerpt": "No power in country Leitrim. But they’re working on it got the last text they fixed something 35 minutes ago. Only 2 of the 7 outages impacting us left to repair. Got a text at 20:30 though they will ",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i8q0t3/does_anyone_still_have_power/m90o30x/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m91xqtz",
+        "timestamp_utc": "2025-01-25T06:37:05Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 23.62,
+        "location": "Dublin",
+        "subreddit": "r/Dublin",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.1768,
+        "text_excerpt": "Again, in Dublin- yes. Not so in the rest of the country, where my home town is largely without power and businesses will likely be closed much of the weekend! Homes will be without power for days- ES",
+        "permalink": "https://reddit.com/r/Dublin/comments/1i8cxq8/tesco_bread_shelves/m91xqtz/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m92q4i7",
+        "timestamp_utc": "2025-01-25T11:27:31Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 28.46,
+        "location": "Galway",
+        "subreddit": "r/galway",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree",
+          "RoofDamage"
+        ],
+        "impact_count": 2,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.7269,
+        "text_excerpt": "Friend of mine was out in Carna when the storm hit. They were unable to leave the house till today as lots of tree down . Electricity and water was gone.  Would say the local councils are overwhelmed ",
+        "permalink": "https://reddit.com/r/galway/comments/1i95hd9/american/m92q4i7/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "1i9lkkf",
+        "timestamp_utc": "2025-01-25T12:06:08Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 29.1,
+        "location": "Donegal",
+        "subreddit": "r/ireland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree",
+          "InjuryDeath"
+        ],
+        "impact_count": 2,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8834,
+        "text_excerpt": "Kacper Dudek, 20, died driving home from work during Storm Eowyn  “20-year-old Kacper Dudek died when a tree fell on his car while he was travelling on the N14 at Feddyglass.  It’s understood that he ",
+        "permalink": "https://reddit.com/r/ireland/comments/1i9lkkf/kacper_dudek_20_died_driving_home_from_work/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "1i9lp8z",
+        "timestamp_utc": "2025-01-25T12:14:46Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 29.25,
+        "location": "Donegal",
+        "subreddit": "r/ireland",
+        "primary_impact": "InjuryDeath",
+        "all_impacts": [
+          "InjuryDeath"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5574,
+        "text_excerpt": "Kacper Dudek, 20, died while driving home from work during  Storm Eowyn https://www.donegaldaily.com/2025/01/25/man-killed-in-raphoe-crash-named-as-20-year-old-kacper-dudek/amp/",
+        "permalink": "https://reddit.com/r/ireland/comments/1i9lp8z/kacper_dudek_20_died_while_driving_home_from_work/",
+        "marker_color": "#9B0000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "1i9mebf",
+        "timestamp_utc": "2025-01-25T12:57:58Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 29.97,
+        "location": "Donegal",
+        "subreddit": "r/ireland",
+        "primary_impact": "InjuryDeath",
+        "all_impacts": [
+          "InjuryDeath"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.7269,
+        "text_excerpt": "Man, 20, killed by falling tree in Donegal during Storm Éowyn named locally",
+        "permalink": "https://reddit.com/r/ireland/comments/1i9mebf/man_20_killed_by_falling_tree_in_donegal_during/",
+        "marker_color": "#9B0000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1932,
+          54.9549
+        ]
+      },
+      "properties": {
+        "record_id": "m930n4c",
+        "timestamp_utc": "2025-01-25T12:59:26Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 29.99,
+        "location": "Donegal",
+        "subreddit": "r/ireland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree",
+          "InjuryDeath"
+        ],
+        "impact_count": 2,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8519,
+        "text_excerpt": "&gt; 20-year-old Kacper Dudek was fatally injured when a tree fell on his car at around 5.30am at Feddyglass in Raphoe on Friday morning.  &gt;   &gt; Mr Dudek was returning home from work before the ",
+        "permalink": "https://reddit.com/r/ireland/comments/1i9mebf/man_20_killed_by_falling_tree_in_donegal_during/m930n4c/",
+        "marker_color": "#50C878"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.2518,
+          55.8642
+        ]
+      },
+      "properties": {
+        "record_id": "m93d1vv",
+        "timestamp_utc": "2025-01-25T14:22:27Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 31.37,
+        "location": "Glasgow",
+        "subreddit": "r/Scotland",
+        "primary_impact": "InjuryDeath",
+        "all_impacts": [
+          "InjuryDeath"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5781,
+        "text_excerpt": "Two huge trees down in my street here in Glasgow, could’ve easily killed someone if folk hadn’t stayed inside, one neighbour went out to look at the first downed tree and where they were stood the sec",
+        "permalink": "https://reddit.com/r/Scotland/comments/1i9kucc/why_do_some_people_act_like_storm_eowyn_was_just/m93d1vv/",
+        "marker_color": "#9B0000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m98madh",
+        "timestamp_utc": "2025-01-26T08:54:49Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 49.91,
+        "location": "Dublin",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.2579,
+        "text_excerpt": "I knew this already but the whole storm debacle shows how inept the government are, at both a national &amp; regional level. Too busy arguing over voting rights in the dail (autocorrect changed this t",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1ia8z72/storm_éowyn_help_for_rural_ireland/m98madh/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m997omx",
+        "timestamp_utc": "2025-01-26T12:24:58Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 53.42,
+        "location": "Galway",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.296,
+        "text_excerpt": "I suspect that TG4 are having satellite broadcast issues due to power outages in Galway.  They were supposed to be broadcasting the Leinster game yesterday and the satellite output was just locked on ",
+        "permalink": "https://reddit.com/r/ireland/comments/1iad7fy/tg4_live_stream_is_broke_any_alternatives/m997omx/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.2988,
+          53.8478
+        ]
+      },
+      "properties": {
+        "record_id": "m99f9cs",
+        "timestamp_utc": "2025-01-26T13:23:04Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 54.38,
+        "location": "Mayo",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.2732,
+        "text_excerpt": "I live on the west coast in Mayo.   Lot’s of trees down, signs upended and some minor damage to roofs/doors but it was not a Cat 3 event.",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1i7z06c/so_storm_eowyn_is_the_worst_storm_to_ever_hit_the/m99f9cs/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2072,
+          54.7196
+        ]
+      },
+      "properties": {
+        "record_id": "1iaj9jj",
+        "timestamp_utc": "2025-01-26T16:42:43Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 57.71,
+        "location": "Antrim",
+        "subreddit": "r/northernireland",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.2422,
+        "text_excerpt": "Storm damage. Roof tiles. We were quite lucky with the storm and lost only one roof tile.  Its a red clay coloured ridge tile. Where in N.I will I try tomorrow to source one? We are in Antrim. Thinkin",
+        "permalink": "https://reddit.com/r/northernireland/comments/1iaj9jj/storm_damage_roof_tiles/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9bxr1i",
+        "timestamp_utc": "2025-01-26T20:55:26Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 61.92,
+        "location": "Galway",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.296,
+        "text_excerpt": "Go onto the ESB website, you can check any place in Galway that has no power and can even turn on text message alerts so they’ll tell you as soon as it’s back up.",
+        "permalink": "https://reddit.com/r/galway/comments/1iaoe3m/power_back_in_craughwell/m9bxr1i/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "1iat05q",
+        "timestamp_utc": "2025-01-26T22:54:20Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 63.91,
+        "location": "Galway",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.128,
+        "text_excerpt": "Community help in Headford Galway - Moyne Villa Lads the local soccer club om Headford have opened their doors to all the locals in need with no power. Spread the word for anyone you know that might n",
+        "permalink": "https://reddit.com/r/ireland/comments/1iat05q/community_help_in_headford_galway_moyne_villa/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0013,
+          52.8438
+        ]
+      },
+      "properties": {
+        "record_id": "m9cxs1l",
+        "timestamp_utc": "2025-01-26T23:43:45Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 64.73,
+        "location": "Clare",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5994,
+        "text_excerpt": "In Spanish Point, we had no esb, water, phone data/WiFi, phone coverage to even ring 999 and Clare fm on the car and battery radios wouldn't work only kerry fm and mayo fm for some reason. Couldn't co",
+        "permalink": "https://reddit.com/r/galway/comments/1iak4hl/storm_éowyn_response/m9cxs1l/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4694,
+          54.2697
+        ]
+      },
+      "properties": {
+        "record_id": "1ib0l96",
+        "timestamp_utc": "2025-01-27T05:14:08Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 70.24,
+        "location": "Sligo",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1531,
+        "text_excerpt": "Touching gesture from south Sligo hotel as community still affected by power outages following Storm Éowyn | Irish Independent",
+        "permalink": "https://reddit.com/r/ireland/comments/1ib0l96/touching_gesture_from_south_sligo_hotel_as/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9ghzzy",
+        "timestamp_utc": "2025-01-27T14:42:29Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 79.71,
+        "location": "Galway",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3382,
+        "text_excerpt": "She came back late last night. Oof. That was the best of times, and the worst of times! My sympathies with anyone who has an extended period with no power, water, signal (very common in parts of Galwa",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1ian0y6/open_thread_of_an_evening/m9ghzzy/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9gtjce",
+        "timestamp_utc": "2025-01-27T15:41:12Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 80.69,
+        "location": "Galway",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.296,
+        "text_excerpt": "I have colleagues in Galway &amp; Leitrim who still have no power / water or broadband. We really escaped it down south this time.",
+        "permalink": "https://reddit.com/r/cork/comments/1ib3t07/wild_start/m9gtjce/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1897,
+          53.6272
+        ]
+      },
+      "properties": {
+        "record_id": "m9j19kx",
+        "timestamp_utc": "2025-01-27T21:52:59Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 86.88,
+        "location": "Roscommon",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.0803,
+        "text_excerpt": "No water...no power..no phone signal at all..estimate restore date 06.02.2025  And i live in town in Roscommon .... This is no joke....and no water supply provided....you have to collect rain water to",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1ibkvjf/why_is_ireland_not_declaring_a_state_of_emergency/m9j19kx/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "1iby9ux",
+        "timestamp_utc": "2025-01-28T10:02:41Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 99.04,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.9755,
+        "text_excerpt": "Public transport. The good, the bad and the ugly. Dropping the daughter to school today and with the weather how it is the Bus is jammed.  So I'll start with the ugly: As we are getting on a bloke is ",
+        "permalink": "https://reddit.com/r/ireland/comments/1iby9ux/public_transport_the_good_the_bad_and_the_ugly/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "1ibyb8o",
+        "timestamp_utc": "2025-01-28T10:05:37Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 99.09,
+        "location": "Dublin",
+        "subreddit": "r/CasualIreland",
+        "primary_impact": "TransportDisruption",
+        "all_impacts": [
+          "TransportDisruption"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.533,
+        "text_excerpt": "Irish rail or Dublin bus ? Which one is a better job overall?  Anyone with experience working in both?",
+        "permalink": "https://reddit.com/r/CasualIreland/comments/1ibyb8o/irish_rail_or_dublin_bus/",
+        "marker_color": "#00B4D8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "1ibyq3o",
+        "timestamp_utc": "2025-01-28T10:36:53Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 99.61,
+        "location": "Dublin",
+        "subreddit": "r/Dublin",
+        "primary_impact": "RoofDamage",
+        "all_impacts": [
+          "RoofDamage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.9787,
+        "text_excerpt": "Public transport. The good, the bad and the ugly. (Reposting here, since the Kids at R/Ireland removed it for \"shit posting\")  Dropping the daughter to school today and with the weather how it is the ",
+        "permalink": "https://reddit.com/r/Dublin/comments/1ibyq3o/public_transport_the_good_the_bad_and_the_ugly/",
+        "marker_color": "#D0021B"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0013,
+          52.8438
+        ]
+      },
+      "properties": {
+        "record_id": "m9nr0cv",
+        "timestamp_utc": "2025-01-28T16:32:00Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 105.53,
+        "location": "Clare",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5286,
+        "text_excerpt": "I had the misfortune of listening to Clare Byrne this morning. Something I don't advise. She was interviewing someone from ESB (I think) and he exact question was;   **Clare:** *In Scotland, when the ",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1ic29w2/katie_hannon_liveline/m9nr0cv/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.9301,
+          54.5973
+        ]
+      },
+      "properties": {
+        "record_id": "m9o2mob",
+        "timestamp_utc": "2025-01-28T17:26:42Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 106.44,
+        "location": "Belfast",
+        "subreddit": "r/Belfast",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.5106,
+        "text_excerpt": "I work for a security company monitoring people's security alarms &amp; I've been speaking with people who are living in the likes of Clogher, Enniskillen, Tyrone, etc. all have no power &amp; they've",
+        "permalink": "https://reddit.com/r/Belfast/comments/1i8s5z0/power_cuts/m9o2mob/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.5669,
+          52.1545
+        ]
+      },
+      "properties": {
+        "record_id": "m9qbkbl",
+        "timestamp_utc": "2025-01-28T23:46:07Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 112.77,
+        "location": "Kerry",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8338,
+        "text_excerpt": "I understand that's it's frustrating as shit, my parents in North Kerry had no power for a few days. My grandparents are basically halfway up a mountain in west Limerick and they have power as of toda",
+        "permalink": "https://reddit.com/r/galway/comments/1iceob2/if_you_are_disgusted_at_the_treatment_of_the/m9qbkbl/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "1icod5b",
+        "timestamp_utc": "2025-01-29T07:18:07Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 120.3,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5994,
+        "text_excerpt": "'If this was Dublin, there’d be all-out war': Readers with no power or water share their stories",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9sg3ly",
+        "timestamp_utc": "2025-01-29T08:02:11Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 121.04,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.0772,
+        "text_excerpt": "It is Dublin and places like Artane, Sutton, Malahide still has no power",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9sg3ly/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9sq63v",
+        "timestamp_utc": "2025-01-29T09:47:11Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 122.79,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.128,
+        "text_excerpt": "It's the same principal. I can promise you more people live in whatever town you're thinking of in Dublin that has power than you're nearest one and if that's not the case, it's because you have a par",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9sq63v/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9sr3my",
+        "timestamp_utc": "2025-01-29T09:56:51Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 122.95,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.8658,
+        "text_excerpt": "Jaysus pal who pissed in your cornflakes? No one called you \"dirty culchie monkeys\" if that's how you view yourself that's on you.   Also never said Dublin was a victim at all just pointing out the fa",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9sr3my/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9stl3f",
+        "timestamp_utc": "2025-01-29T10:22:35Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 123.38,
+        "location": "Galway",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1901,
+        "text_excerpt": "I know it takes time to fix the power outages but the community hubs should have been set up much sooner. This is the second big storm of the winter that has knocked out hundreds of thousands of house",
+        "permalink": "https://reddit.com/r/galway/comments/1icgpq8/anyone_lives_in_athenry_around_newford_area_and/m9stl3f/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9str44",
+        "timestamp_utc": "2025-01-29T10:24:17Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 123.4,
+        "location": "Galway",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.7574,
+        "text_excerpt": "I'm in Galway, still no power since 2am Friday, no water since 11pm that night. We had to move to my in-laws to keep our toddler warm enough. It's a mess. No phone signal for a few days too!",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1iasosz/hopefully_everythings_normal/m9str44/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4756,
+          51.8985
+        ]
+      },
+      "properties": {
+        "record_id": "m9szpy1",
+        "timestamp_utc": "2025-01-29T11:21:58Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 124.37,
+        "location": "Cork",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "neutral",
+        "sentiment_score": -0.0052,
+        "text_excerpt": "No use arguing - poster thinks he has a divine right to a half acre site with road frontage, damn the cost to the ESB etc... so long as he has the Extended Dormer Bungalow with a cattle grid at the he",
+        "permalink": "https://reddit.com/r/ireland/comments/1ibyw45/an_bord_pleanála_takes_serious_issue_with_judges/m9szpy1/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9szwdq",
+        "timestamp_utc": "2025-01-29T11:23:34Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 124.39,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3182,
+        "text_excerpt": "&gt; The ESB head office is not looking at Dublin's 5 Sam's in a row over tea and bickies laughing that the people of Rossnacarrignalinaballymurphy don't have power.   Correct. It's not just about the",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9szwdq/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "m9t98xr",
+        "timestamp_utc": "2025-01-29T12:38:21Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 125.64,
+        "location": "Galway",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.5267,
+        "text_excerpt": "100%. There's commuter towns in Galway of 8k + people that have no power or running water and no sign of it getting fixed for a week. It's not just thatched cottages on the side of a mountain in Conne",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9t98xr/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9tpbyv",
+        "timestamp_utc": "2025-01-29T14:17:22Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 127.29,
+        "location": "Dublin",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.5323,
+        "text_excerpt": "Finally got some RTE radio, after 2 days of blackout, and counting. 1 hour of super juniors and Higgins speech, followed by some noice lady from D4 telling us \"more bad weather is coming, check the we",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9tpbyv/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.1897,
+          53.6272
+        ]
+      },
+      "properties": {
+        "record_id": "m9u32a8",
+        "timestamp_utc": "2025-01-29T15:29:03Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 128.48,
+        "location": "Roscommon",
+        "subreddit": "r/ireland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.1511,
+        "text_excerpt": "I have family in Roscommon and ESB is predicting they won't have power until 2 Feb. No electricity for 10 days! How is someone supposed to live like that",
+        "permalink": "https://reddit.com/r/ireland/comments/1icod5b/if_this_was_dublin_thered_be_allout_war_readers/m9u32a8/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9umnrp",
+        "timestamp_utc": "2025-01-29T17:01:15Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 130.02,
+        "location": "Dublin",
+        "subreddit": "r/AskIreland",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.1965,
+        "text_excerpt": "Dublin wasn't badly affected, and if its outside the pale, it doesn't matter. Can you imagine the consternation if the capital was as badly affected. The ministers would be nearly climbing the ESB pol",
+        "permalink": "https://reddit.com/r/AskIreland/comments/1iasosz/hopefully_everythings_normal/m9umnrp/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "m9wra09",
+        "timestamp_utc": "2025-01-29T22:49:18Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 135.82,
+        "location": "Dublin",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.3484,
+        "text_excerpt": "It’s funny because you clearly haven’t read up on the job.  It was quoted to be 200k the cost of the wall replacement crept up to 40k. Fair enough seems expensive but I dunno what structural propertie",
+        "permalink": "https://reddit.com/r/cork/comments/1id6t41/builders_rip_off/m9wra09/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.3633,
+          53.9897
+        ]
+      },
+      "properties": {
+        "record_id": "m9wv5zi",
+        "timestamp_utc": "2025-01-29T23:08:30Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 136.14,
+        "location": "Cavan",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.296,
+        "text_excerpt": "Disgraceful in Cavan. Still no power here.",
+        "permalink": "https://reddit.com/r/galway/comments/1iczr5t/so_disheartening/m9wv5zi/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.0568,
+          53.2707
+        ]
+      },
+      "properties": {
+        "record_id": "ma0dnqd",
+        "timestamp_utc": "2025-01-30T14:01:23Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 151.02,
+        "location": "Galway",
+        "subreddit": "r/galway",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "negative",
+        "sentiment_score": -0.9337,
+        "text_excerpt": "many privately owned trees are only being cut, when threatened with the courts, mainly car/traffic related issues. the ESB contractors however do come around regularly and top trees, which might grow ",
+        "permalink": "https://reddit.com/r/galway/comments/1idkumr/more_help_from_the_eu/ma0dnqd/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2603,
+          53.3498
+        ]
+      },
+      "properties": {
+        "record_id": "ma2y8v3",
+        "timestamp_utc": "2025-01-30T21:20:17Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 158.34,
+        "location": "Dublin",
+        "subreddit": "r/cork",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.1511,
+        "text_excerpt": "The builders are the civil service! But the OPW had to give Dublin Corpo and the ESB their cut too. That’s how corruption works sure.",
+        "permalink": "https://reddit.com/r/cork/comments/1id6t41/builders_rip_off/ma2y8v3/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.2518,
+          55.8642
+        ]
+      },
+      "properties": {
+        "record_id": "1iefhvo",
+        "timestamp_utc": "2025-01-31T14:04:22Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 175.07,
+        "location": "Glasgow",
+        "subreddit": "r/glasgow",
+        "primary_impact": "PowerOutage",
+        "all_impacts": [
+          "PowerOutage"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.9189,
+        "text_excerpt": "Pavement Parking on the Brand New Shared Use Pathway at the New Yoker Renfrew Bridge I popped down to look at the progress of the new Yoker to Renfrew Bridge and was pleased to see that the new approa",
+        "permalink": "https://reddit.com/r/glasgow/comments/1iefhvo/pavement_parking_on_the_brand_new_shared_use/",
+        "marker_color": "#F5A623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.3633,
+          53.9897
+        ]
+      },
+      "properties": {
+        "record_id": "ma8w0p5",
+        "timestamp_utc": "2025-01-31T19:21:35Z",
+        "storm_phase": "recovery",
+        "hours_from_landfall": 180.36,
+        "location": "Cavan",
+        "subreddit": "r/ireland",
+        "primary_impact": "FallenTree",
+        "all_impacts": [
+          "FallenTree"
+        ],
+        "impact_count": 1,
+        "sentiment_label": "positive",
+        "sentiment_score": 0.875,
+        "text_excerpt": "In n rural cavan ans was without power for 6 days. The day before o had power restored theybwere about 2 km from my house clearing double digit numbers of trees from a small wooded area so they could ",
+        "permalink": "https://reddit.com/r/ireland/comments/1iekkzd/storm_éowyn_was_rural_ireland_abandoned_in_the/ma8w0p5/",
+        "marker_color": "#50C878"
+      }
+    }
+  ]
+}

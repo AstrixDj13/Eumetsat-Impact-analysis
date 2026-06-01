@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storm Eowyn Digital Twin</title>
+    <!-- MapLibre CSS -->
+    <link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Sidebar for real-time info -->
+      <aside class="glass-sidebar" id="sidebar">
+        <header class="sidebar-header">
+          <h1>Storm Eowyn<br><span class="subtitle">Digital Twin</span></h1>
+          <p class="desc">Real-time impact monitoring based on EUMETSAT & social data.</p>
+        </header>
+
+        <div id="data-container" class="data-container">
+          <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mouse-pointer"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path><path d="M13 13l6 6"></path></svg>
+            <p>Click a marker on the map to view detailed impact reports and building analysis.</p>
+          </div>
+        </div>
+
+        <div class="layer-controls">
+          <h3>Layers</h3>
+          <label class="control">
+            <input type="checkbox" id="layer-social" checked> Social Feed Pins
+          </label>
+          <label class="control">
+            <input type="checkbox" id="layer-era5" disabled> ERA5 Wind (Coming Soon)
+          </label>
+          <label class="control">
+            <input type="checkbox" id="layer-eumetsat" disabled> EUMETSAT (Coming Soon)
+          </label>
+        </div>
+      </aside>
+      
+      <!-- The Map -->
+      <div id="map"></div>
+
+      <!-- Timeline Panel -->
+      <div class="timeline-panel" id="timeline-panel" style="display: none;">
+        <div class="timeline-header">
+          <button id="play-pause-btn" class="play-btn">
+            <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div class="timeline-controls">
+            <select id="date-dropdown" class="styled-select">
+              <option value="">Loading dates...</option>
+            </select>
+            <div class="timeline-info">
+              <span id="current-time-display">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

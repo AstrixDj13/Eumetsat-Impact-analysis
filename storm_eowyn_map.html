@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5ff4355a62ca3e3ed3ff29ef179f1778 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+        background: rgba(13,27,42,0.92); padding: 14px 18px;
+        border-radius: 10px; border: 1px solid #2a4a70;
+        color: white; font-family: monospace; font-size: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+      <b style="font-size:13px">Storm Éowyn — Reddit</b><br>
+      <span style="color:#8ab4d4;font-size:10px">24 Jan 2025</span>
+      <hr style="border-color:#2a4a70;margin:6px 0">
+      <span style="color:#e05555">●</span> Negative sentiment<br>
+      <span style="color:#f0a500">●</span> Neutral sentiment<br>
+      <span style="color:#4caf7d">●</span> Positive sentiment<br>
+      <hr style="border-color:#2a4a70;margin:6px 0">
+      <span style="color:#aaa;font-size:10px">
+        Bubble size = mention count<br>
+        Click bubble for details
+      </span>
+    </div>
+    
+    
+    <div style="
+        position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+        z-index: 1000; background: rgba(13,27,42,0.88);
+        padding: 10px 24px; border-radius: 8px;
+        border: 1px solid #2a4a70;
+        color: white; font-family: monospace; text-align: center;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.5);">
+      <b style="font-size:15px">🌀 Storm Éowyn — Geographic Reddit Discussion</b><br>
+      <span style="color:#8ab4d4;font-size:10px">
+        Toggle layers · Click bubbles for detail · Scroll to zoom
+      </span>
+    </div>
+    
+    
+            <div class="folium-map" id="map_5ff4355a62ca3e3ed3ff29ef179f1778" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5ff4355a62ca3e3ed3ff29ef179f1778 = L.map(
+                "map_5ff4355a62ca3e3ed3ff29ef179f1778",
+                {
+                    center: [54.0, -7.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_5ff4355a62ca3e3ed3ff29ef179f1778);
+
+            
+
+        
+    
+            var tile_layer_671cf3f2fc7220eb7792b658cfbb0c50 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_671cf3f2fc7220eb7792b658cfbb0c50.addTo(map_5ff4355a62ca3e3ed3ff29ef179f1778);
+        
+    
+            var feature_group_71df9791aad0ef8c290eac6abe0fb069 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_92e9e95e57b1cd3cf10ba698e9d58a99 = L.circleMarker(
+                [54.7195, -6.2074],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5660000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_0deeb51ce233b8ba6f4e7acae47e4c0e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ef0e8f5ad6208ddbe706d3ab18679681 = $(`<div id="html_ef0e8f5ad6208ddbe706d3ab18679681" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Antrim</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 4<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.263)<br>               <b>Negative %:</b> 75%<br>               <b>Positive %:</b> 25%<br>               <b>Impacts:</b> Power Outage, Roof Damage             </div>             </div>`)[0];
+                popup_0deeb51ce233b8ba6f4e7acae47e4c0e.setContent(html_ef0e8f5ad6208ddbe706d3ab18679681);
+            
+        
+
+        circle_marker_92e9e95e57b1cd3cf10ba698e9d58a99.bindPopup(popup_0deeb51ce233b8ba6f4e7acae47e4c0e)
+        ;
+
+        
+    
+    
+            circle_marker_92e9e95e57b1cd3cf10ba698e9d58a99.bindTooltip(
+                `<div>
+                     Antrim — 4 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc01a2611aaa67ad29c298a7f3d34815 = L.circleMarker(
+                [54.3503, -6.6528],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f0a500", "fillOpacity": 0.5660000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_5a388c9a4e7b4673e4e8ddecbbe6f81e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_79c5f2db13fd7d896d963d393e2b3c05 = $(`<div id="html_79c5f2db13fd7d896d963d393e2b3c05" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Armagh</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 4<br>               <b>Sentiment:</b>                 <span style="color:#f0a500">                   NEUTRAL                 </span>                 (0.014)<br>               <b>Negative %:</b> 50%<br>               <b>Positive %:</b> 50%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_5a388c9a4e7b4673e4e8ddecbbe6f81e.setContent(html_79c5f2db13fd7d896d963d393e2b3c05);
+            
+        
+
+        circle_marker_dc01a2611aaa67ad29c298a7f3d34815.bindPopup(popup_5a388c9a4e7b4673e4e8ddecbbe6f81e)
+        ;
+
+        
+    
+    
+            circle_marker_dc01a2611aaa67ad29c298a7f3d34815.bindTooltip(
+                `<div>
+                     Armagh — 4 mentions | neutral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a734c78e2ec0cfee774004efc01e24c2 = L.circleMarker(
+                [55.46, -4.6297],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.554, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_f8543242f9b716159c9d66d0b5904f0a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3948a3a2c3d36c05dab191745f4c1ab8 = $(`<div id="html_3948a3a2c3d36c05dab191745f4c1ab8" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Ayrshire</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 1<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.637)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Fallen Tree             </div>             </div>`)[0];
+                popup_f8543242f9b716159c9d66d0b5904f0a.setContent(html_3948a3a2c3d36c05dab191745f4c1ab8);
+            
+        
+
+        circle_marker_a734c78e2ec0cfee774004efc01e24c2.bindPopup(popup_f8543242f9b716159c9d66d0b5904f0a)
+        ;
+
+        
+    
+    
+            circle_marker_a734c78e2ec0cfee774004efc01e24c2.bindTooltip(
+                `<div>
+                     Ayrshire — 1 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b40da35de560ad2a6d9d9c46be1517fa = L.circleMarker(
+                [54.5973, -5.9301],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4caf7d", "fillOpacity": 0.6260000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.7, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_ff8adf7aabd12c906c7e929358fa2dc3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d9d154ec32a9b0e394e676b87680d3a8 = $(`<div id="html_d9d154ec32a9b0e394e676b87680d3a8" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Belfast</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 19<br>               <b>Sentiment:</b>                 <span style="color:#4caf7d">                   POSITIVE                 </span>                 (0.090)<br>               <b>Negative %:</b> 37%<br>               <b>Positive %:</b> 53%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Transport Hit, Road Blocked             </div>             </div>`)[0];
+                popup_ff8adf7aabd12c906c7e929358fa2dc3.setContent(html_d9d154ec32a9b0e394e676b87680d3a8);
+            
+        
+
+        circle_marker_b40da35de560ad2a6d9d9c46be1517fa.bindPopup(popup_ff8adf7aabd12c906c7e929358fa2dc3)
+        ;
+
+        
+    
+    
+            circle_marker_b40da35de560ad2a6d9d9c46be1517fa.bindTooltip(
+                `<div>
+                     Belfast — 19 mentions | positive
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b970d136f0f7287ef07ce0a0c7b0b78c = L.circleMarker(
+                [52.8408, -6.9261],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5700000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_324d8e49926700070a21f382e691acf1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d962a39d1b3605ac2d390bb2b7d959d6 = $(`<div id="html_d962a39d1b3605ac2d390bb2b7d959d6" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Carlow</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 5<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.559)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>                            </div>             </div>`)[0];
+                popup_324d8e49926700070a21f382e691acf1.setContent(html_d962a39d1b3605ac2d390bb2b7d959d6);
+            
+        
+
+        circle_marker_b970d136f0f7287ef07ce0a0c7b0b78c.bindPopup(popup_324d8e49926700070a21f382e691acf1)
+        ;
+
+        
+    
+    
+            circle_marker_b970d136f0f7287ef07ce0a0c7b0b78c.bindTooltip(
+                `<div>
+                     Carlow — 5 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_456e836566981c4504df8f0ff925bc9b = L.circleMarker(
+                [53.9897, -7.3633],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5820000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.4, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_a7f62bcf8f69441537bae6d9e654a1c4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7a4889d302e0e311a547e99f99ce0ddc = $(`<div id="html_7a4889d302e0e311a547e99f99ce0ddc" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Cavan</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 8<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.137)<br>               <b>Negative %:</b> 75%<br>               <b>Positive %:</b> 25%<br>               <b>Impacts:</b> Power Outage, Fallen Tree             </div>             </div>`)[0];
+                popup_a7f62bcf8f69441537bae6d9e654a1c4.setContent(html_7a4889d302e0e311a547e99f99ce0ddc);
+            
+        
+
+        circle_marker_456e836566981c4504df8f0ff925bc9b.bindPopup(popup_a7f62bcf8f69441537bae6d9e654a1c4)
+        ;
+
+        
+    
+    
+            circle_marker_456e836566981c4504df8f0ff925bc9b.bindTooltip(
+                `<div>
+                     Cavan — 8 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4ab59bd468823b7952f813e488e45fe = L.circleMarker(
+                [52.9045, -8.9805],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5980000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.6, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_2e636edb908e5cbc815c195ec609d373 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_656a173bc0cdadcb3ba446911123c50a = $(`<div id="html_656a173bc0cdadcb3ba446911123c50a" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Clare</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 12<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.323)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 25%<br>               <b>Impacts:</b> Power Outage, Fallen Tree             </div>             </div>`)[0];
+                popup_2e636edb908e5cbc815c195ec609d373.setContent(html_656a173bc0cdadcb3ba446911123c50a);
+            
+        
+
+        circle_marker_b4ab59bd468823b7952f813e488e45fe.bindPopup(popup_2e636edb908e5cbc815c195ec609d373)
+        ;
+
+        
+    
+    
+            circle_marker_b4ab59bd468823b7952f813e488e45fe.bindTooltip(
+                `<div>
+                     Clare — 12 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e7a5bd0ef03e1f9b6bf4e9ca848af60 = L.circleMarker(
+                [53.75, -9.0],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5740000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.8, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_1c1f42ed2aab9559891d77ce8078a3c6 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7f9a5a353004c34f1ef4f7ee4acefea0 = $(`<div id="html_7f9a5a353004c34f1ef4f7ee4acefea0" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Connacht</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 6<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.175)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 17%<br>                            </div>             </div>`)[0];
+                popup_1c1f42ed2aab9559891d77ce8078a3c6.setContent(html_7f9a5a353004c34f1ef4f7ee4acefea0);
+            
+        
+
+        circle_marker_6e7a5bd0ef03e1f9b6bf4e9ca848af60.bindPopup(popup_1c1f42ed2aab9559891d77ce8078a3c6)
+        ;
+
+        
+    
+    
+            circle_marker_6e7a5bd0ef03e1f9b6bf4e9ca848af60.bindTooltip(
+                `<div>
+                     Connacht — 6 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c329ccac66a5cc7b27402ba164a3c7bb = L.circleMarker(
+                [51.8985, -8.4756],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f0a500", "fillOpacity": 0.682, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_7632c614ce32736aee2d29bb1e5f7359 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_aa688cf76edd4161e40ed1199a608fcf = $(`<div id="html_aa688cf76edd4161e40ed1199a608fcf" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Cork</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 33<br>               <b>Sentiment:</b>                 <span style="color:#f0a500">                   NEUTRAL                 </span>                 (-0.041)<br>               <b>Negative %:</b> 42%<br>               <b>Positive %:</b> 39%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Transport Hit             </div>             </div>`)[0];
+                popup_7632c614ce32736aee2d29bb1e5f7359.setContent(html_aa688cf76edd4161e40ed1199a608fcf);
+            
+        
+
+        circle_marker_c329ccac66a5cc7b27402ba164a3c7bb.bindPopup(popup_7632c614ce32736aee2d29bb1e5f7359)
+        ;
+
+        
+    
+    
+            circle_marker_c329ccac66a5cc7b27402ba164a3c7bb.bindTooltip(
+                `<div>
+                     Cork — 33 mentions | neutral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab283b69ca2b13aef25b522c2941c8d4 = L.circleMarker(
+                [54.9966, -7.3086],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5780000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.1, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_09fc34ad2ae890a0e835c72e991605f9 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c2da28b25266a03b8f675c75587271c0 = $(`<div id="html_c2da28b25266a03b8f675c75587271c0" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Derry</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 7<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.351)<br>               <b>Negative %:</b> 71%<br>               <b>Positive %:</b> 29%<br>                            </div>             </div>`)[0];
+                popup_09fc34ad2ae890a0e835c72e991605f9.setContent(html_c2da28b25266a03b8f675c75587271c0);
+            
+        
+
+        circle_marker_ab283b69ca2b13aef25b522c2941c8d4.bindPopup(popup_09fc34ad2ae890a0e835c72e991605f9)
+        ;
+
+        
+    
+    
+            circle_marker_ab283b69ca2b13aef25b522c2941c8d4.bindTooltip(
+                `<div>
+                     Derry — 7 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e4297299d325f267622c6a964cb6f6b3 = L.circleMarker(
+                [54.6538, -8.1096],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.67, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_f15cf320c69f792b62cdd82d95e0f513 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_91645a3c7232c2641c14bad949010d3a = $(`<div id="html_91645a3c7232c2641c14bad949010d3a" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Donegal</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 30<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.285)<br>               <b>Negative %:</b> 77%<br>               <b>Positive %:</b> 17%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Roof Damage, Transport Hit, Injury Death             </div>             </div>`)[0];
+                popup_f15cf320c69f792b62cdd82d95e0f513.setContent(html_91645a3c7232c2641c14bad949010d3a);
+            
+        
+
+        circle_marker_e4297299d325f267622c6a964cb6f6b3.bindPopup(popup_f15cf320c69f792b62cdd82d95e0f513)
+        ;
+
+        
+    
+    
+            circle_marker_e4297299d325f267622c6a964cb6f6b3.bindTooltip(
+                `<div>
+                     Donegal — 30 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f452a8a165daf59e03f0e8b9b4da1fb3 = L.circleMarker(
+                [53.3498, -6.2603],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.9500000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 36.0, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_870274226f828a3911b233fc0d38b66f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0120331928cae129a7fac2f1fea2f92d = $(`<div id="html_0120331928cae129a7fac2f1fea2f92d" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Dublin</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 100<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.179)<br>               <b>Negative %:</b> 61%<br>               <b>Positive %:</b> 31%<br>               <b>Impacts:</b> Power Outage, Flooding, Roof Damage, Transport Hit, Injury Death             </div>             </div>`)[0];
+                popup_870274226f828a3911b233fc0d38b66f.setContent(html_0120331928cae129a7fac2f1fea2f92d);
+            
+        
+
+        circle_marker_f452a8a165daf59e03f0e8b9b4da1fb3.bindPopup(popup_870274226f828a3911b233fc0d38b66f)
+        ;
+
+        
+    
+    
+            circle_marker_f452a8a165daf59e03f0e8b9b4da1fb3.bindTooltip(
+                `<div>
+                     Dublin — 100 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb1030b6d66ba29bf0715d64cc81a9f6 = L.circleMarker(
+                [55.0702, -3.6051],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.554, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_271635fd02800bcac2d1356eafe411ec = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c4fbbd571f81b0f52719d5d5fdb2fa6b = $(`<div id="html_c4fbbd571f81b0f52719d5d5fdb2fa6b" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Dumfries</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 1<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.457)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Fallen Tree             </div>             </div>`)[0];
+                popup_271635fd02800bcac2d1356eafe411ec.setContent(html_c4fbbd571f81b0f52719d5d5fdb2fa6b);
+            
+        
+
+        circle_marker_eb1030b6d66ba29bf0715d64cc81a9f6.bindPopup(popup_271635fd02800bcac2d1356eafe411ec)
+        ;
+
+        
+    
+    
+            circle_marker_eb1030b6d66ba29bf0715d64cc81a9f6.bindTooltip(
+                `<div>
+                     Dumfries — 1 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62932c72396f0c261b5d517b1d046161 = L.circleMarker(
+                [55.9533, -3.1883],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.622, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.399999999999999, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_9fc0836ee66ba8baa4dbfa02d0a8e196 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_eb2b551cfd9ca494dd03d5e064eaf4b2 = $(`<div id="html_eb2b551cfd9ca494dd03d5e064eaf4b2" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Edinburgh</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 18<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.257)<br>               <b>Negative %:</b> 56%<br>               <b>Positive %:</b> 28%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Roof Damage, Transport Hit, Injury Death             </div>             </div>`)[0];
+                popup_9fc0836ee66ba8baa4dbfa02d0a8e196.setContent(html_eb2b551cfd9ca494dd03d5e064eaf4b2);
+            
+        
+
+        circle_marker_62932c72396f0c261b5d517b1d046161.bindPopup(popup_9fc0836ee66ba8baa4dbfa02d0a8e196)
+        ;
+
+        
+    
+    
+            circle_marker_62932c72396f0c261b5d517b1d046161.bindTooltip(
+                `<div>
+                     Edinburgh — 18 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b9efd24f4f2f878d090a0427f98283d3 = L.circleMarker(
+                [54.3511, -7.629],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.562, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_689d5adcf27490120fb732b251ac3d74 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c7f88b1bdf2413d9bfb00be751c6b566 = $(`<div id="html_c7f88b1bdf2413d9bfb00be751c6b566" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Fermanagh</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 3<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.360)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 33%<br>                            </div>             </div>`)[0];
+                popup_689d5adcf27490120fb732b251ac3d74.setContent(html_c7f88b1bdf2413d9bfb00be751c6b566);
+            
+        
+
+        circle_marker_b9efd24f4f2f878d090a0427f98283d3.bindPopup(popup_689d5adcf27490120fb732b251ac3d74)
+        ;
+
+        
+    
+    
+            circle_marker_b9efd24f4f2f878d090a0427f98283d3.bindTooltip(
+                `<div>
+                     Fermanagh — 3 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_864e5cdd476bd10f87990a12e76bca86 = L.circleMarker(
+                [53.2707, -9.0568],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.738, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.1, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_6fe4f4fd9ed01c2292e719ec2d53602f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_44e31830906cb50579dad9bbd14b445d = $(`<div id="html_44e31830906cb50579dad9bbd14b445d" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Galway</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 47<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.152)<br>               <b>Negative %:</b> 53%<br>               <b>Positive %:</b> 32%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Flooding, Roof Damage             </div>             </div>`)[0];
+                popup_6fe4f4fd9ed01c2292e719ec2d53602f.setContent(html_44e31830906cb50579dad9bbd14b445d);
+            
+        
+
+        circle_marker_864e5cdd476bd10f87990a12e76bca86.bindPopup(popup_6fe4f4fd9ed01c2292e719ec2d53602f)
+        ;
+
+        
+    
+    
+            circle_marker_864e5cdd476bd10f87990a12e76bca86.bindTooltip(
+                `<div>
+                     Galway — 47 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e7df035e6f08b4b0d0d7f25c9beab92 = L.circleMarker(
+                [55.8642, -4.2518],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.6300000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_6f83126862a91fd780f3a6a89eb3de6f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a879e412010c938fc211a53d9b767677 = $(`<div id="html_a879e412010c938fc211a53d9b767677" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Glasgow</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 20<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.115)<br>               <b>Negative %:</b> 55%<br>               <b>Positive %:</b> 45%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Transport Hit, Injury Death             </div>             </div>`)[0];
+                popup_6f83126862a91fd780f3a6a89eb3de6f.setContent(html_a879e412010c938fc211a53d9b767677);
+            
+        
+
+        circle_marker_8e7df035e6f08b4b0d0d7f25c9beab92.bindPopup(popup_6f83126862a91fd780f3a6a89eb3de6f)
+        ;
+
+        
+    
+    
+            circle_marker_8e7df035e6f08b4b0d0d7f25c9beab92.bindTooltip(
+                `<div>
+                     Glasgow — 20 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92a0939bd5a9d5e771e4874eb488854f = L.circleMarker(
+                [52.1545, -9.5669],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.6100000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_8aa5d54d20cf3ce8e111e0fce7a23a9b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e33b4d5e14cd706096bd6626883ff1f7 = $(`<div id="html_e33b4d5e14cd706096bd6626883ff1f7" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Kerry</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 15<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.183)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 27%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Transport Hit             </div>             </div>`)[0];
+                popup_8aa5d54d20cf3ce8e111e0fce7a23a9b.setContent(html_e33b4d5e14cd706096bd6626883ff1f7);
+            
+        
+
+        circle_marker_92a0939bd5a9d5e771e4874eb488854f.bindPopup(popup_8aa5d54d20cf3ce8e111e0fce7a23a9b)
+        ;
+
+        
+    
+    
+            circle_marker_92a0939bd5a9d5e771e4874eb488854f.bindTooltip(
+                `<div>
+                     Kerry — 15 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c703972d1a62ad33db2c76af2f6f098a = L.circleMarker(
+                [53.1581, -6.9142],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5780000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.1, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_07ccfa9ffe386f5d05d87f441b0cace0 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_55b7451f70f0323511ca0888944d7c33 = $(`<div id="html_55b7451f70f0323511ca0888944d7c33" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Kildare</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 7<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.286)<br>               <b>Negative %:</b> 57%<br>               <b>Positive %:</b> 29%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_07ccfa9ffe386f5d05d87f441b0cace0.setContent(html_55b7451f70f0323511ca0888944d7c33);
+            
+        
+
+        circle_marker_c703972d1a62ad33db2c76af2f6f098a.bindPopup(popup_07ccfa9ffe386f5d05d87f441b0cace0)
+        ;
+
+        
+    
+    
+            circle_marker_c703972d1a62ad33db2c76af2f6f098a.bindTooltip(
+                `<div>
+                     Kildare — 7 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7671df651afc76b0519d17de43fc776 = L.circleMarker(
+                [52.6541, -7.2448],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.562, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_63ae181b896d279a13406e3c1cb34ea7 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1be705f72a5d0bbc7ec87e9b1f05a2f3 = $(`<div id="html_1be705f72a5d0bbc7ec87e9b1f05a2f3" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Kilkenny</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 3<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.554)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>                            </div>             </div>`)[0];
+                popup_63ae181b896d279a13406e3c1cb34ea7.setContent(html_1be705f72a5d0bbc7ec87e9b1f05a2f3);
+            
+        
+
+        circle_marker_e7671df651afc76b0519d17de43fc776.bindPopup(popup_63ae181b896d279a13406e3c1cb34ea7)
+        ;
+
+        
+    
+    
+            circle_marker_e7671df651afc76b0519d17de43fc776.bindTooltip(
+                `<div>
+                     Kilkenny — 3 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59a84c323bdcc935c04513f0d5a8aa95 = L.circleMarker(
+                [52.9943, -7.3318],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4caf7d", "fillOpacity": 0.5660000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_816c5b4c2c9015b7163c0ef38b6563d4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_595868a0ea469fcb84067ad84578fc0f = $(`<div id="html_595868a0ea469fcb84067ad84578fc0f" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Laois</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 4<br>               <b>Sentiment:</b>                 <span style="color:#4caf7d">                   POSITIVE                 </span>                 (0.071)<br>               <b>Negative %:</b> 50%<br>               <b>Positive %:</b> 50%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_816c5b4c2c9015b7163c0ef38b6563d4.setContent(html_595868a0ea469fcb84067ad84578fc0f);
+            
+        
+
+        circle_marker_59a84c323bdcc935c04513f0d5a8aa95.bindPopup(popup_816c5b4c2c9015b7163c0ef38b6563d4)
+        ;
+
+        
+    
+    
+            circle_marker_59a84c323bdcc935c04513f0d5a8aa95.bindTooltip(
+                `<div>
+                     Laois — 4 mentions | positive
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce9caa2cf916a43eab5dd608cd151de1 = L.circleMarker(
+                [53.1424, -7.6921],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.558, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_a96497c50533be0540ebff4db5d5367d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_df0704de305e1501b55c13bc624de3dc = $(`<div id="html_df0704de305e1501b55c13bc624de3dc" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Leinster</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 2<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.349)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_a96497c50533be0540ebff4db5d5367d.setContent(html_df0704de305e1501b55c13bc624de3dc);
+            
+        
+
+        circle_marker_ce9caa2cf916a43eab5dd608cd151de1.bindPopup(popup_a96497c50533be0540ebff4db5d5367d)
+        ;
+
+        
+    
+    
+            circle_marker_ce9caa2cf916a43eab5dd608cd151de1.bindTooltip(
+                `<div>
+                     Leinster — 2 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a72088b653caf3cbf040df3b422a048e = L.circleMarker(
+                [54.0036, -8.0694],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5700000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_b16840ce52c00fd238788880db6cffce = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d2c650fe7968bad30bcfde0bcf184523 = $(`<div id="html_d2c650fe7968bad30bcfde0bcf184523" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Leitrim</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 5<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.252)<br>               <b>Negative %:</b> 80%<br>               <b>Positive %:</b> 20%<br>               <b>Impacts:</b> Power Outage, Injury Death             </div>             </div>`)[0];
+                popup_b16840ce52c00fd238788880db6cffce.setContent(html_d2c650fe7968bad30bcfde0bcf184523);
+            
+        
+
+        circle_marker_a72088b653caf3cbf040df3b422a048e.bindPopup(popup_b16840ce52c00fd238788880db6cffce)
+        ;
+
+        
+    
+    
+            circle_marker_a72088b653caf3cbf040df3b422a048e.bindTooltip(
+                `<div>
+                     Leitrim — 5 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0726e03279022aafa4d4ad703e7868d1 = L.circleMarker(
+                [52.6638, -8.6267],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5900000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.0, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_045c6a94109bf669941bd0b5428d03f5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9e376a56fa9203407eed27c32638519b = $(`<div id="html_9e376a56fa9203407eed27c32638519b" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Limerick</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 10<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.414)<br>               <b>Negative %:</b> 80%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Power Outage, Fallen Tree             </div>             </div>`)[0];
+                popup_045c6a94109bf669941bd0b5428d03f5.setContent(html_9e376a56fa9203407eed27c32638519b);
+            
+        
+
+        circle_marker_0726e03279022aafa4d4ad703e7868d1.bindPopup(popup_045c6a94109bf669941bd0b5428d03f5)
+        ;
+
+        
+    
+    
+            circle_marker_0726e03279022aafa4d4ad703e7868d1.bindTooltip(
+                `<div>
+                     Limerick — 10 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65c969c96b03c50e134c1a4d8fd80b00 = L.circleMarker(
+                [53.7276, -7.7981],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.558, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_9a4b120ca995224e6167db24ac8f27bc = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1e3f44efc32b56ea70d1ba21b1f2543a = $(`<div id="html_1e3f44efc32b56ea70d1ba21b1f2543a" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Longford</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 2<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.662)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>                            </div>             </div>`)[0];
+                popup_9a4b120ca995224e6167db24ac8f27bc.setContent(html_1e3f44efc32b56ea70d1ba21b1f2543a);
+            
+        
+
+        circle_marker_65c969c96b03c50e134c1a4d8fd80b00.bindPopup(popup_9a4b120ca995224e6167db24ac8f27bc)
+        ;
+
+        
+    
+    
+            circle_marker_65c969c96b03c50e134c1a4d8fd80b00.bindTooltip(
+                `<div>
+                     Longford — 2 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f03c4ad1b52c89753b6d1dd9c5b574a = L.circleMarker(
+                [53.9258, -6.4853],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5860000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.7, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_0fe206ce3c06121c93aae5332fe00c1c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_699bf64f884a6aea28bf9dc352e267b1 = $(`<div id="html_699bf64f884a6aea28bf9dc352e267b1" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Louth</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 9<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.229)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 33%<br>               <b>Impacts:</b> Power Outage, Fallen Tree, Roof Damage, Injury Death             </div>             </div>`)[0];
+                popup_0fe206ce3c06121c93aae5332fe00c1c.setContent(html_699bf64f884a6aea28bf9dc352e267b1);
+            
+        
+
+        circle_marker_0f03c4ad1b52c89753b6d1dd9c5b574a.bindPopup(popup_0fe206ce3c06121c93aae5332fe00c1c)
+        ;
+
+        
+    
+    
+            circle_marker_0f03c4ad1b52c89753b6d1dd9c5b574a.bindTooltip(
+                `<div>
+                     Louth — 9 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c39df2c9c28022af8cff2ac02b91150 = L.circleMarker(
+                [53.8008, -9.5229],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f0a500", "fillOpacity": 0.6140000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.8, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_43951756bdbd851311f6a98e2d834464 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_da0150f273166a10c63bcb0d882ba9ea = $(`<div id="html_da0150f273166a10c63bcb0d882ba9ea" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Mayo</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 16<br>               <b>Sentiment:</b>                 <span style="color:#f0a500">                   NEUTRAL                 </span>                 (-0.013)<br>               <b>Negative %:</b> 50%<br>               <b>Positive %:</b> 38%<br>               <b>Impacts:</b> Power Outage, Roof Damage, Injury Death             </div>             </div>`)[0];
+                popup_43951756bdbd851311f6a98e2d834464.setContent(html_da0150f273166a10c63bcb0d882ba9ea);
+            
+        
+
+        circle_marker_4c39df2c9c28022af8cff2ac02b91150.bindPopup(popup_43951756bdbd851311f6a98e2d834464)
+        ;
+
+        
+    
+    
+            circle_marker_4c39df2c9c28022af8cff2ac02b91150.bindTooltip(
+                `<div>
+                     Mayo — 16 mentions | neutral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b29edbd77a4948ff1c32038f79cb6ce = L.circleMarker(
+                [53.6055, -6.6564],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5700000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_2635f566a668eadc01b695216cd2a6be = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_35d044cede35f243f038c929a9596d36 = $(`<div id="html_35d044cede35f243f038c929a9596d36" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Meath</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 5<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.560)<br>               <b>Negative %:</b> 80%<br>               <b>Positive %:</b> 20%<br>               <b>Impacts:</b> Power Outage, Roof Damage             </div>             </div>`)[0];
+                popup_2635f566a668eadc01b695216cd2a6be.setContent(html_35d044cede35f243f038c929a9596d36);
+            
+        
+
+        circle_marker_5b29edbd77a4948ff1c32038f79cb6ce.bindPopup(popup_2635f566a668eadc01b695216cd2a6be)
+        ;
+
+        
+    
+    
+            circle_marker_5b29edbd77a4948ff1c32038f79cb6ce.bindTooltip(
+                `<div>
+                     Meath — 5 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa74f7b713141f431b61c200a1c8d9ba = L.circleMarker(
+                [54.2492, -6.9683],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5740000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.8, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_4c2a72b41a5fab7227501cf6ce1a34a0 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8bb07572a463c6512782a1fc1b280e67 = $(`<div id="html_8bb07572a463c6512782a1fc1b280e67" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Monaghan</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 6<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.578)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_4c2a72b41a5fab7227501cf6ce1a34a0.setContent(html_8bb07572a463c6512782a1fc1b280e67);
+            
+        
+
+        circle_marker_fa74f7b713141f431b61c200a1c8d9ba.bindPopup(popup_4c2a72b41a5fab7227501cf6ce1a34a0)
+        ;
+
+        
+    
+    
+            circle_marker_fa74f7b713141f431b61c200a1c8d9ba.bindTooltip(
+                `<div>
+                     Monaghan — 6 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18ddbc3d95b3677274d6bc5ac08aabe3 = L.circleMarker(
+                [53.2357, -7.7122],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.558, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_77af8e5ac9d9dc019132a8f20407f421 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ffb76cf050fa635ea82e4367a1594c7d = $(`<div id="html_ffb76cf050fa635ea82e4367a1594c7d" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Offaly</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 2<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.662)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>                            </div>             </div>`)[0];
+                popup_77af8e5ac9d9dc019132a8f20407f421.setContent(html_ffb76cf050fa635ea82e4367a1594c7d);
+            
+        
+
+        circle_marker_18ddbc3d95b3677274d6bc5ac08aabe3.bindPopup(popup_77af8e5ac9d9dc019132a8f20407f421)
+        ;
+
+        
+    
+    
+            circle_marker_18ddbc3d95b3677274d6bc5ac08aabe3.bindTooltip(
+                `<div>
+                     Offaly — 2 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_933009d5df0775a3fa99c8b4e1310331 = L.circleMarker(
+                [53.6272, -8.1862],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5740000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.8, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_e8ad958fbc12a388cb9f0049db152330 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2ff409ee4034e49f71382286423d4060 = $(`<div id="html_2ff409ee4034e49f71382286423d4060" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Roscommon</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 6<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.338)<br>               <b>Negative %:</b> 83%<br>               <b>Positive %:</b> 17%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_e8ad958fbc12a388cb9f0049db152330.setContent(html_2ff409ee4034e49f71382286423d4060);
+            
+        
+
+        circle_marker_933009d5df0775a3fa99c8b4e1310331.bindPopup(popup_e8ad958fbc12a388cb9f0049db152330)
+        ;
+
+        
+    
+    
+            circle_marker_933009d5df0775a3fa99c8b4e1310331.bindTooltip(
+                `<div>
+                     Roscommon — 6 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04271d7941f3ee20c3b008587e9870df = L.circleMarker(
+                [54.2766, -8.4761],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4caf7d", "fillOpacity": 0.5700000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_a99f741f1819e50d3463e56bb148ba3d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f736e912dbd46bc17abf5dbe8c2830df = $(`<div id="html_f736e912dbd46bc17abf5dbe8c2830df" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Sligo</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 5<br>               <b>Sentiment:</b>                 <span style="color:#4caf7d">                   POSITIVE                 </span>                 (0.052)<br>               <b>Negative %:</b> 60%<br>               <b>Positive %:</b> 40%<br>               <b>Impacts:</b> Power Outage, Roof Damage             </div>             </div>`)[0];
+                popup_a99f741f1819e50d3463e56bb148ba3d.setContent(html_f736e912dbd46bc17abf5dbe8c2830df);
+            
+        
+
+        circle_marker_04271d7941f3ee20c3b008587e9870df.bindPopup(popup_a99f741f1819e50d3463e56bb148ba3d)
+        ;
+
+        
+    
+    
+            circle_marker_04271d7941f3ee20c3b008587e9870df.bindTooltip(
+                `<div>
+                     Sligo — 5 mentions | positive
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fd797e21fd3c2ff7894f3f94021eda0 = L.circleMarker(
+                [52.4732, -8.1619],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.562, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_c05b1013bb8812a89962f714c34cc49a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ada46ab2e3fdc379d59d4838ce527d58 = $(`<div id="html_ada46ab2e3fdc379d59d4838ce527d58" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Tipperary</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 3<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.568)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_c05b1013bb8812a89962f714c34cc49a.setContent(html_ada46ab2e3fdc379d59d4838ce527d58);
+            
+        
+
+        circle_marker_1fd797e21fd3c2ff7894f3f94021eda0.bindPopup(popup_c05b1013bb8812a89962f714c34cc49a)
+        ;
+
+        
+    
+    
+            circle_marker_1fd797e21fd3c2ff7894f3f94021eda0.bindTooltip(
+                `<div>
+                     Tipperary — 3 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_835ce9d30170237032e43f5d3c1bdb4e = L.circleMarker(
+                [54.5983, -7.1829],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5660000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_aef91450a13135a646f0df98f79b4d46 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_afaba9ac1839670ff2efc8240882d955 = $(`<div id="html_afaba9ac1839670ff2efc8240882d955" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Tyrone</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 4<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.127)<br>               <b>Negative %:</b> 50%<br>               <b>Positive %:</b> 25%<br>               <b>Impacts:</b> Power Outage             </div>             </div>`)[0];
+                popup_aef91450a13135a646f0df98f79b4d46.setContent(html_afaba9ac1839670ff2efc8240882d955);
+            
+        
+
+        circle_marker_835ce9d30170237032e43f5d3c1bdb4e.bindPopup(popup_aef91450a13135a646f0df98f79b4d46)
+        ;
+
+        
+    
+    
+            circle_marker_835ce9d30170237032e43f5d3c1bdb4e.bindTooltip(
+                `<div>
+                     Tyrone — 4 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77ae465ead321ae3a6e31e431f627645 = L.circleMarker(
+                [54.7609, -6.9603],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5660000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_ff2ea9db41da600c0d3b8c6a6ab0a12d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a86892e5f9027beddfd18bb8642243eb = $(`<div id="html_a86892e5f9027beddfd18bb8642243eb" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Ulster</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 4<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.085)<br>               <b>Negative %:</b> 50%<br>               <b>Positive %:</b> 50%<br>               <b>Impacts:</b> Fallen Tree, Road Blocked             </div>             </div>`)[0];
+                popup_ff2ea9db41da600c0d3b8c6a6ab0a12d.setContent(html_a86892e5f9027beddfd18bb8642243eb);
+            
+        
+
+        circle_marker_77ae465ead321ae3a6e31e431f627645.bindPopup(popup_ff2ea9db41da600c0d3b8c6a6ab0a12d)
+        ;
+
+        
+    
+    
+            circle_marker_77ae465ead321ae3a6e31e431f627645.bindTooltip(
+                `<div>
+                     Ulster — 4 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_316a7cfac1cef325f70d0e1210527356 = L.circleMarker(
+                [52.2593, -7.1101],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5780000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.1, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_4f36c708d053a53860cad698eb825d05 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_892354c672c5d14b74eaf94fdc6687b1 = $(`<div id="html_892354c672c5d14b74eaf94fdc6687b1" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Waterford</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 7<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.341)<br>               <b>Negative %:</b> 86%<br>               <b>Positive %:</b> 14%<br>               <b>Impacts:</b> Transport Hit             </div>             </div>`)[0];
+                popup_4f36c708d053a53860cad698eb825d05.setContent(html_892354c672c5d14b74eaf94fdc6687b1);
+            
+        
+
+        circle_marker_316a7cfac1cef325f70d0e1210527356.bindPopup(popup_4f36c708d053a53860cad698eb825d05)
+        ;
+
+        
+    
+    
+            circle_marker_316a7cfac1cef325f70d0e1210527356.bindTooltip(
+                `<div>
+                     Waterford — 7 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80d9b18690c11c27885525473a3cd618 = L.circleMarker(
+                [53.5345, -7.4653],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.558, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_fbd6b158a1c44946a3163e180aa02ba5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a9d84f410afe4bb705e1b6779d124bf0 = $(`<div id="html_a9d84f410afe4bb705e1b6779d124bf0" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Westmeath</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 2<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.662)<br>               <b>Negative %:</b> 100%<br>               <b>Positive %:</b> 0%<br>                            </div>             </div>`)[0];
+                popup_fbd6b158a1c44946a3163e180aa02ba5.setContent(html_a9d84f410afe4bb705e1b6779d124bf0);
+            
+        
+
+        circle_marker_80d9b18690c11c27885525473a3cd618.bindPopup(popup_fbd6b158a1c44946a3163e180aa02ba5)
+        ;
+
+        
+    
+    
+            circle_marker_80d9b18690c11c27885525473a3cd618.bindTooltip(
+                `<div>
+                     Westmeath — 2 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37d209a06ea7a8edecbe018550d56030 = L.circleMarker(
+                [52.3369, -6.4633],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5740000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.8, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_00efcadaed6625b8e05a48a64fd13dab = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1b84b13083977a6d2958784a09a28bc9 = $(`<div id="html_1b84b13083977a6d2958784a09a28bc9" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Wexford</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 6<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.119)<br>               <b>Negative %:</b> 67%<br>               <b>Positive %:</b> 17%<br>                            </div>             </div>`)[0];
+                popup_00efcadaed6625b8e05a48a64fd13dab.setContent(html_1b84b13083977a6d2958784a09a28bc9);
+            
+        
+
+        circle_marker_37d209a06ea7a8edecbe018550d56030.bindPopup(popup_00efcadaed6625b8e05a48a64fd13dab)
+        ;
+
+        
+    
+    
+            circle_marker_37d209a06ea7a8edecbe018550d56030.bindTooltip(
+                `<div>
+                     Wexford — 6 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3376f2f5b8036e8abe3e96a176808377 = L.circleMarker(
+                [52.9808, -6.0443],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e05555", "fillOpacity": 0.5700000000000001, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_71df9791aad0ef8c290eac6abe0fb069);
+        
+    
+        var popup_4bec9df4082def84d6fe6827ad635726 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_006f81d716282f23632b74ee63929031 = $(`<div id="html_006f81d716282f23632b74ee63929031" style="width: 100.0%; height: 100.0%;">             <div style="font-family:monospace;min-width:200px">               <b style="font-size:14px">Wicklow</b><br>               <hr style="margin:4px 0">               <b>Mentions:</b> 5<br>               <b>Sentiment:</b>                 <span style="color:#e05555">                   NEGATIVE                 </span>                 (-0.123)<br>               <b>Negative %:</b> 80%<br>               <b>Positive %:</b> 20%<br>               <b>Impacts:</b> Power Outage, Transport Hit             </div>             </div>`)[0];
+                popup_4bec9df4082def84d6fe6827ad635726.setContent(html_006f81d716282f23632b74ee63929031);
+            
+        
+
+        circle_marker_3376f2f5b8036e8abe3e96a176808377.bindPopup(popup_4bec9df4082def84d6fe6827ad635726)
+        ;
+
+        
+    
+    
+            circle_marker_3376f2f5b8036e8abe3e96a176808377.bindTooltip(
+                `<div>
+                     Wicklow — 5 mentions | negative
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_71df9791aad0ef8c290eac6abe0fb069.addTo(map_5ff4355a62ca3e3ed3ff29ef179f1778);
+        
+    
+            var feature_group_87813fdc36560352563f3c7e4436cc08 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_415514564dfdbc0a86ef3a7bd2c871c7 = L.heatLayer(
+                [[54.7195, -6.2074, 4], [54.3503, -6.6528, 4], [55.46, -4.6297, 1], [54.5973, -5.9301, 19], [52.8408, -6.9261, 5], [53.9897, -7.3633, 8], [52.9045, -8.9805, 12], [53.75, -9.0, 6], [51.8985, -8.4756, 33], [54.9966, -7.3086, 7], [54.6538, -8.1096, 30], [53.3498, -6.2603, 100], [55.0702, -3.6051, 1], [55.9533, -3.1883, 18], [54.3511, -7.629, 3], [53.2707, -9.0568, 47], [55.8642, -4.2518, 20], [52.1545, -9.5669, 15], [53.1581, -6.9142, 7], [52.6541, -7.2448, 3], [52.9943, -7.3318, 4], [53.1424, -7.6921, 2], [54.0036, -8.0694, 5], [52.6638, -8.6267, 10], [53.7276, -7.7981, 2], [53.9258, -6.4853, 9], [53.8008, -9.5229, 16], [53.6055, -6.6564, 5], [54.2492, -6.9683, 6], [53.2357, -7.7122, 2], [53.6272, -8.1862, 6], [54.2766, -8.4761, 5], [52.4732, -8.1619, 3], [54.5983, -7.1829, 4], [54.7609, -6.9603, 4], [52.2593, -7.1101, 7], [53.5345, -7.4653, 2], [52.3369, -6.4633, 6], [52.9808, -6.0443, 5]],
+                {
+  "minOpacity": 0.3,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 18,
+  "gradient": {
+  0.2: "#4caf7d",
+  0.5: "#f0a500",
+  0.8: "#e05555",
+  1.0: "#cc0000",
+},
+}
+            );
+        
+    
+            heat_map_415514564dfdbc0a86ef3a7bd2c871c7.addTo(feature_group_87813fdc36560352563f3c7e4436cc08);
+        
+    
+            var feature_group_14b625a45ce355ef6b2741fbbe333c33 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_984bf679fc5720752f3f6c8c942decb8 = L.circleMarker(
+                [54.7195, -6.2074],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_984bf679fc5720752f3f6c8c942decb8.bindTooltip(
+                `<div>
+                     ⚡ Antrim: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9019e6ce9263747b37fc10eb2e7f59e2 = L.circleMarker(
+                [54.3503, -6.6528],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_9019e6ce9263747b37fc10eb2e7f59e2.bindTooltip(
+                `<div>
+                     ⚡ Armagh: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f7378174c92fdd84dab1543e2bbc8da = L.circleMarker(
+                [54.5973, -5.9301],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_1f7378174c92fdd84dab1543e2bbc8da.bindTooltip(
+                `<div>
+                     ⚡ Belfast: 6 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e298fb3cf747beb94b12dccdf880881 = L.circleMarker(
+                [53.9897, -7.3633],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_7e298fb3cf747beb94b12dccdf880881.bindTooltip(
+                `<div>
+                     ⚡ Cavan: 4 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b2fa4a6a5a3b7c9a6dd970f314c3717 = L.circleMarker(
+                [52.9045, -8.9805],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_0b2fa4a6a5a3b7c9a6dd970f314c3717.bindTooltip(
+                `<div>
+                     ⚡ Clare: 6 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84658b036a9215973b5e2b20eed7055c = L.circleMarker(
+                [51.8985, -8.4756],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_84658b036a9215973b5e2b20eed7055c.bindTooltip(
+                `<div>
+                     ⚡ Cork: 8 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f010562a9b2b3735db45bb506f76c762 = L.circleMarker(
+                [54.6538, -8.1096],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_f010562a9b2b3735db45bb506f76c762.bindTooltip(
+                `<div>
+                     ⚡ Donegal: 4 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f0396f9f58b945884765030e7fe5b00 = L.circleMarker(
+                [53.3498, -6.2603],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 46.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_5f0396f9f58b945884765030e7fe5b00.bindTooltip(
+                `<div>
+                     ⚡ Dublin: 28 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2406bad58fe7fd6b2a1de379ee169903 = L.circleMarker(
+                [55.9533, -3.1883],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_2406bad58fe7fd6b2a1de379ee169903.bindTooltip(
+                `<div>
+                     ⚡ Edinburgh: 4 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d3a54db65dae15113602d1acc758ad0 = L.circleMarker(
+                [53.2707, -9.0568],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 32.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_2d3a54db65dae15113602d1acc758ad0.bindTooltip(
+                `<div>
+                     ⚡ Galway: 19 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd85f9984abb5a7e8bbbadc9eab41660 = L.circleMarker(
+                [55.8642, -4.2518],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_fd85f9984abb5a7e8bbbadc9eab41660.bindTooltip(
+                `<div>
+                     ⚡ Glasgow: 3 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2a26975f94e9321542031f7889e45af = L.circleMarker(
+                [52.1545, -9.5669],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_a2a26975f94e9321542031f7889e45af.bindTooltip(
+                `<div>
+                     ⚡ Kerry: 5 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efa5188f0d504d49fa74b7deaedf235a = L.circleMarker(
+                [53.1581, -6.9142],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_efa5188f0d504d49fa74b7deaedf235a.bindTooltip(
+                `<div>
+                     ⚡ Kildare: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13abaa99d3dcfdcc60a3003b57481b55 = L.circleMarker(
+                [52.9943, -7.3318],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_13abaa99d3dcfdcc60a3003b57481b55.bindTooltip(
+                `<div>
+                     ⚡ Laois: 2 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_261dcf1dc286d99c0fee35bafaebb0d5 = L.circleMarker(
+                [53.1424, -7.6921],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_261dcf1dc286d99c0fee35bafaebb0d5.bindTooltip(
+                `<div>
+                     ⚡ Leinster: 2 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3ccca9f11e8aba837b39afa4027240c = L.circleMarker(
+                [54.0036, -8.0694],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_e3ccca9f11e8aba837b39afa4027240c.bindTooltip(
+                `<div>
+                     ⚡ Leitrim: 2 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_20ebc05bb18b379a2d552811cac6fa13 = L.circleMarker(
+                [52.6638, -8.6267],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_20ebc05bb18b379a2d552811cac6fa13.bindTooltip(
+                `<div>
+                     ⚡ Limerick: 3 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30167c60863deb29fb9945870c25da8a = L.circleMarker(
+                [53.9258, -6.4853],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_30167c60863deb29fb9945870c25da8a.bindTooltip(
+                `<div>
+                     ⚡ Louth: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80df56056245a2bbe3e2741a663ee783 = L.circleMarker(
+                [53.8008, -9.5229],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_80df56056245a2bbe3e2741a663ee783.bindTooltip(
+                `<div>
+                     ⚡ Mayo: 6 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e662c0365355ce5d82c2fe30cc419255 = L.circleMarker(
+                [53.6055, -6.6564],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_e662c0365355ce5d82c2fe30cc419255.bindTooltip(
+                `<div>
+                     ⚡ Meath: 2 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4db65bc06a2d93dfb1ad24a24cc877f = L.circleMarker(
+                [54.2492, -6.9683],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_f4db65bc06a2d93dfb1ad24a24cc877f.bindTooltip(
+                `<div>
+                     ⚡ Monaghan: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72658a08737d7de756f01d97c386f82d = L.circleMarker(
+                [53.6272, -8.1862],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_72658a08737d7de756f01d97c386f82d.bindTooltip(
+                `<div>
+                     ⚡ Roscommon: 3 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a7fb6756f629eaf27d44a2fd088a186 = L.circleMarker(
+                [54.2766, -8.4761],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_4a7fb6756f629eaf27d44a2fd088a186.bindTooltip(
+                `<div>
+                     ⚡ Sligo: 2 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96cb6f9b9dd2bb015d73f4a1d9c35f33 = L.circleMarker(
+                [52.4732, -8.1619],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_96cb6f9b9dd2bb015d73f4a1d9c35f33.bindTooltip(
+                `<div>
+                     ⚡ Tipperary: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b6150985afbedc356511709dd8329ec = L.circleMarker(
+                [54.5983, -7.1829],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_7b6150985afbedc356511709dd8329ec.bindTooltip(
+                `<div>
+                     ⚡ Tyrone: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78b0d94aa44597fbb59c0f8e664f13a4 = L.circleMarker(
+                [52.9808, -6.0443],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14b625a45ce355ef6b2741fbbe333c33);
+        
+    
+            circle_marker_78b0d94aa44597fbb59c0f8e664f13a4.bindTooltip(
+                `<div>
+                     ⚡ Wicklow: 1 power outage mentions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_f599b7b91c60171df6e198a4bd6c2a8e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_d92a50a21217a97ce7294ce6e4a0331f = L.polyline(
+                [[51.0, -18.0], [52.0, -11.0], [54.5, -9.5], [55.0, -7.5], [56.0, -4.5], [57.0, -2.0]],
+                {"bubblingMouseEvents": true, "color": "#ff6b35", "dashArray": "8 5", "dashOffset": null, "fill": false, "fillColor": "#ff6b35", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f599b7b91c60171df6e198a4bd6c2a8e);
+        
+    
+            poly_line_d92a50a21217a97ce7294ce6e4a0331f.bindTooltip(
+                `<div>
+                     Approximate storm track — 24 Jan 2025
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2282027decfe7f7a5815ff3bfd09001c = L.marker(
+                [54.5, -9.5],
+                {
+}
+            ).addTo(feature_group_f599b7b91c60171df6e198a4bd6c2a8e);
+        
+    
+            var div_icon_f5cd27d1fd428d326dd96663061e5d1e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:22px;filter:drop-shadow(0 0 4px #ff6b35)\"\u003e\ud83c\udf00\u003c/div\u003e",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "empty",
+});
+        
+    
+            marker_2282027decfe7f7a5815ff3bfd09001c.bindTooltip(
+                `<div>
+                     Storm Éowyn landfall — 24 Jan 2025
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2282027decfe7f7a5815ff3bfd09001c.setIcon(div_icon_f5cd27d1fd428d326dd96663061e5d1e);
+            
+    
+            feature_group_f599b7b91c60171df6e198a4bd6c2a8e.addTo(map_5ff4355a62ca3e3ed3ff29ef179f1778);
+        
+    
+            var layer_control_b30cba8e98ae2568c4c82e45c2426b10_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_671cf3f2fc7220eb7792b658cfbb0c50,
+                },
+                overlays :  {
+                    "\ud83d\udccd Sentiment bubbles" : feature_group_71df9791aad0ef8c290eac6abe0fb069,
+                    "\ud83d\udd25 Mention heatmap" : feature_group_87813fdc36560352563f3c7e4436cc08,
+                    "\u26a1 Power outage mentions" : feature_group_14b625a45ce355ef6b2741fbbe333c33,
+                    "\ud83c\udf00 Storm track" : feature_group_f599b7b91c60171df6e198a4bd6c2a8e,
+                },
+            };
+            let layer_control_b30cba8e98ae2568c4c82e45c2426b10 = L.control.layers(
+                layer_control_b30cba8e98ae2568c4c82e45c2426b10_layers.base_layers,
+                layer_control_b30cba8e98ae2568c4c82e45c2426b10_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5ff4355a62ca3e3ed3ff29ef179f1778);
+
+        
+</script>
+</html>

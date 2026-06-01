@@ -1,0 +1,79 @@
+
+=============================================================
+  Storm Eowyn Geocoded Dataset — Column Manifest
+  storm_eowyn_final_geocoded.csv
+=============================================================
+
+IDENTITY
+  record_id        : Unique Reddit post/comment ID
+  record_type      : 'submission' or 'comment'
+  source           : API source (PullPush_submission / PullPush_comment)
+  permalink        : Full Reddit URL
+  author           : Reddit username
+  subreddit        : Subreddit name
+  text_hash        : MD5 of normalised text (deduplication key)
+
+TEMPORAL
+  created_utc      : Unix timestamp (UTC)
+  created_datetime : ISO datetime string (UTC)
+  storm_phase      : Ordered phase label:
+                       orange_warning → red_warning_issued →
+                       red_warning_active → peak_impact →
+                       easing → recovery
+  time_phase       : Legacy 3-level phase (pre/landfall/post)
+
+SPATIAL (Section 2 output)
+  lat              : Resolved latitude  (WGS84)
+  lon              : Resolved longitude (WGS84)
+  geo_method       : How coordinates were obtained:
+                       gazetteer_primary   — matched primary_location in gazetteer
+                       gazetteer_geohints  — centroid of matched geo_hints tokens
+                       ner_gazetteer       — NLTK GPE token matched in gazetteer
+                       nominatim           — OpenStreetMap Nominatim API lookup
+                       subreddit_context   — subreddit modal location (LOW CONF)
+                       unresolved          — no location found
+  geo_confidence   : 'high' | 'low' | 'none'
+                       HIGH = gazetteer_primary, gazetteer_geohints,
+                              ner_gazetteer, nominatim
+                       LOW  = subreddit_context (region proxy only)
+                       NONE = unresolved
+  geo_resolved_name: The place name string used to resolve coordinates
+  primary_location : Original primary location from collection pipeline
+  geo_hints        : Raw comma-separated place mentions from text
+  has_geo          : Boolean — had location in original dataset
+
+ENGAGEMENT
+  score            : Reddit upvote score (submissions only)
+  num_comments     : Comment count (submissions only)
+  upvote_ratio     : Fraction of upvotes (submissions only)
+  engagement_score : score * upvote_ratio proxy (NaN for comments)
+  keyword_matched  : Keyword that triggered collection
+  keyword_group    : Keyword group category
+
+SENTIMENT
+  vader_compound   : VADER compound score (-1.0 to +1.0)
+  vader_label      : 'positive' | 'neutral' | 'negative'
+
+IMPACT FLAGS (Boolean)
+  has_impact       : Any impact flag is True
+  impact_count     : Number of True impact flags
+  impact_power_outage   : Mentions power cut/outage/ESB
+  impact_fallen_tree    : Mentions fallen/down tree
+  impact_flooding       : Mentions flooding/flood
+  impact_roof_damage    : Mentions roof damage/structural damage
+  impact_road_blocked   : Mentions road closure/blockage
+  impact_transport_hit  : Mentions transport disruption
+  impact_injury_death   : Mentions injury or death
+
+TEXT
+  title            : Post title (submissions only)
+  text_content     : Full post/comment text
+  text_length      : Character count of text_content
+
+=============================================================
+SECTION 3 USAGE NOTES:
+  - Use storm_eowyn_highconf_geocoded.csv for all spatial analysis
+  - subreddit_context records suitable for temporal analysis only
+  - Landfall reference: 2025-01-24 07:00 UTC
+  - Coordinate system: WGS84 (EPSG:4326)
+=============================================================
