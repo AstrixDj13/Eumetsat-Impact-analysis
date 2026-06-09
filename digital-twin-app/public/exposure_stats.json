@@ -1,0 +1,14 @@
+{
+  "n_buildings": 78102,
+  "n_pins": 92,
+  "kt_threshold": 48,
+  "pins_pct_exposed": 100.0,
+  "pins_peak_kt_median": 86.0,
+  "buildings_peak_kt_min": 74.8,
+  "buildings_peak_kt_max": 102.3,
+  "buildings_within_100m_of_impact": 1097,
+  "subgrid_cells_with_buildings": 25,
+  "buildings_per_cell_median": 2886,
+  "buildings_per_cell_max": 13562,
+  "buildings_500m_median_per_pin": 933
+}
