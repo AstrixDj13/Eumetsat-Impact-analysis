@@ -100,6 +100,8 @@ def main() -> None:
                 "impact_count": int(float(r.get("impact_count") or 0)),
                 "sentiment_label": r.get("vader_label", ""),
                 "sentiment_score": float(r.get("vader_compound") or 0.0),
+                "record_type": r.get("record_type", ""),         # comment | submission
+                "thread_title": (r.get("thread_title") or "").strip(),  # parent discussion
                 "text_excerpt": text,
                 "permalink": r.get("permalink", ""),
                 "marker_color": color,

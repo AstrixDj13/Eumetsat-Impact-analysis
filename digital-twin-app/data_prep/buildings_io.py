@@ -20,6 +20,7 @@ from shapely.geometry import Polygon
 
 CANONICAL_COLS = ["id", "height", "floors", "type", "subtype", "height_source", "region_id"]
 EUBUCCO_CRS = 3035  # ETRS89-LAEA Europe (metres)
+GBA_CRS = 3857      # Web Mercator (GlobalBuildingAtlas polygon CRS)
 WGS84 = 4326
 
 
@@ -47,6 +48,64 @@ def load_eubucco(paths, mask_3035=None) -> gpd.GeoDataFrame:
     for col in ("height", "floors"):
         out[col] = pd.to_numeric(out[col], errors="coerce")
     return out.to_crs(WGS84)
+
+
+# --- GlobalBuildingAtlas (GBA) --------------------------------------------
+# Zhu et al. 2025, ESSD (doi:10.5194/essd-17-6647-2025). A second, INDEPENDENT
+# building-height source. In Ireland GBA's footprints are OSM (same provenance
+# as EUBUCCO), so the two layers share geometry and differ in the *height model*:
+# GBA height = monocular ML regression (HTC-DC Net on PlanetScope 3 m), Europe
+# RMSE 4.1 m. Two files per 5 deg tile:
+#   GBA.ODbLPolygon/<region>/<tile>.geojson  -> {source,id,region}+geometry (EPSG:3857)
+#   GBA.LoD1/<region>/<tile>.json            -> {source+id+region: {height,var}}
+# Licence: ODbL polygons + CC BY-NC 4.0 heights (research use; non-commercial).
+
+def load_gba_heights(lod1_paths) -> dict:
+    """Merge one or more GBA.LoD1 JSON files into a single {key: (height, var)} map."""
+    out = {}
+    for p in lod1_paths:
+        d = json.loads(Path(p).read_text(encoding="utf-8"))
+        for k, v in d.items():
+            if isinstance(v, dict):
+                out[k] = (v.get("height"), v.get("var"))
+    return out
+
+
+def load_gba(poly_paths, lod1_paths, mask_3857=None, drop_invalid=True) -> gpd.GeoDataFrame:
+    """Load GBA ODbL polygons + LoD1 heights into the canonical schema (WGS84).
+
+    poly_paths  : iterable of GBA.ODbLPolygon .geojson tiles (cols source,id,region).
+    lod1_paths  : iterable of GBA.LoD1 .json height tiles.
+    mask_3857   : optional shapely geometry in EPSG:3857; only buildings
+                  intersecting it are kept (cheap spatial pre-filter).
+    drop_invalid: drop GBA nodata heights (<= 0 or the -999 sentinel).
+    """
+    import pyogrio
+
+    heights = load_gba_heights(lod1_paths)
+    parts = []
+    for p in poly_paths:
+        bbox = mask_3857.bounds if mask_3857 is not None else None
+        gdf = pyogrio.read_dataframe(p, columns=["source", "id", "region"], bbox=bbox)
+        if mask_3857 is not None and len(gdf):
+            idx = gdf.sindex.query(mask_3857, predicate="intersects")
+            gdf = gdf.iloc[idx]
+        parts.append(gdf)
+
+    gdf = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True),
+                           geometry="geometry", crs=f"EPSG:{GBA_CRS}")
+    key = gdf["source"].astype(str) + gdf["id"].astype(str) + gdf["region"].astype(str)
+    gdf["height"] = pd.to_numeric(key.map(lambda k: (heights.get(k) or (None,))[0]),
+                                  errors="coerce")
+    if drop_invalid:
+        gdf = gdf[gdf["height"].notna() & (gdf["height"] > 0)]
+    gdf["id"] = key.loc[gdf.index]
+    gdf["floors"] = pd.NA
+    gdf["type"] = "building"
+    gdf["subtype"] = pd.NA
+    gdf["height_source"] = "gba_ml"
+    gdf["region_id"] = gdf["region"]
+    return gdf[CANONICAL_COLS + ["geometry"]].to_crs(WGS84)
 
 
 # --- CityGML 3.0 / CityJSON ingestion -------------------------------------

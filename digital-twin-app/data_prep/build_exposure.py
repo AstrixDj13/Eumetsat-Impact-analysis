@@ -55,10 +55,16 @@ def sample_kt(w, lons, lats) -> np.ndarray:
 
 
 def main() -> None:
+    # Optional arg = an alternate buildings file (e.g. buildings_gba.geojson):
+    # "buildings-only" mode stamps peak_kt + dist_pin_m onto it for a second app
+    # layer, without overwriting the primary EUBUCCO pins/exposure_stats.
+    bld_path = Path(sys.argv[1]) if len(sys.argv) > 1 else BLD
+    buildings_only = len(sys.argv) > 1
+
     w850 = peak_850_kt()
 
     # --- buildings: peak_kt + distance to nearest impact -------------------
-    b = gpd.read_file(BLD)
+    b = gpd.read_file(bld_path)
     cent = b.to_crs(3035).geometry.centroid          # metric centroids
     cent_ll = cent.to_crs(4326)
     blon, blat = cent_ll.x.values, cent_ll.y.values
@@ -80,6 +86,15 @@ def main() -> None:
     dist_pin, _ = pin_tree.query(np.c_[bx, by])
     b["dist_pin_m"] = np.round(dist_pin, 0)
 
+    # --- write buildings (with peak_kt, dist_pin_m) -----------------------
+    import pyogrio
+    pyogrio.write_dataframe(b, bld_path, driver="GeoJSON", COORDINATE_PRECISION=6)
+
+    if buildings_only:
+        print(f"buildings-only: stamped peak_kt + dist_pin_m onto {bld_path.name} "
+              f"({len(b):,} buildings, {int((b.dist_pin_m <= 100).sum()):,} within 100 m of an impact)")
+        return
+
     bld_tree = cKDTree(np.c_[bx, by])
     counts = {r: [len(ix) for ix in bld_tree.query_ball_point(np.c_[px, py], r)] for r in PIN_RADII}
 
@@ -91,10 +106,6 @@ def main() -> None:
         for r in PIN_RADII:
             p[f"buildings_{r}m"] = int(counts[r][i])
     PINS.write_text(json.dumps(pins, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    # --- write buildings (with peak_kt, dist_pin_m) -----------------------
-    import pyogrio
-    pyogrio.write_dataframe(b, BLD, driver="GeoJSON", COORDINATE_PRECISION=6)
 
     # --- sub-grid heterogeneity: buildings per ERA5 cell ------------------
     cell = (np.floor(blon / GRID).astype(int).astype(str) + "_" +

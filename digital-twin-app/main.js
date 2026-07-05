@@ -166,25 +166,39 @@ async function addBuildings() {
   }
   map.addSource('buildings', { type: 'geojson', data });
 
-  // LoD1 extrusion. Colour = ERA5 850 hPa peak wind (sting-jet forcing);
-  // buildings within 100 m of a confirmed impact are flagged red.
+  // Shared LoD1 extrusion paint. Colour = ERA5 850 hPa peak wind (sting-jet
+  // forcing); buildings within 100 m of a confirmed impact are flagged red.
+  const extrusionPaint = {
+    'fill-extrusion-height': ['get', 'height'],
+    'fill-extrusion-base': 0,
+    'fill-extrusion-opacity': 0.85,
+    'fill-extrusion-color': [
+      'case',
+      ['<=', ['get', 'dist_pin_m'], 100], '#ff3b30',
+      ['interpolate', ['linear'], ['get', 'peak_kt'],
+        75, '#fee08b', 85, '#fdae61', 95, '#f46d43', 102, '#d73027']
+    ]
+  };
   map.addLayer({
-    id: 'buildings-3d',
-    type: 'fill-extrusion',
-    source: 'buildings',
-    minzoom: 12,
-    paint: {
-      'fill-extrusion-height': ['get', 'height'],
-      'fill-extrusion-base': 0,
-      'fill-extrusion-opacity': 0.85,
-      'fill-extrusion-color': [
-        'case',
-        ['<=', ['get', 'dist_pin_m'], 100], '#ff3b30',
-        ['interpolate', ['linear'], ['get', 'peak_kt'],
-          75, '#fee08b', 85, '#fdae61', 95, '#f46d43', 102, '#d73027']
-      ]
-    }
+    id: 'buildings-3d', type: 'fill-extrusion', source: 'buildings',
+    minzoom: 12, paint: extrusionPaint
   });
+
+  // Second, INDEPENDENT building-height layer: GlobalBuildingAtlas (GBA, Zhu
+  // et al. 2025). Same OSM footprints as EUBUCCO in Ireland, but an independent
+  // ML height model (~4 m lower on median), so toggling visualises height-model
+  // disagreement. Hidden by default; the building-source selector switches it on.
+  try {
+    const gba = await (await fetch(asset('buildings_gba.geojson'))).json();
+    map.addSource('buildings-gba', { type: 'geojson', data: gba });
+    map.addLayer({
+      id: 'buildings-gba-3d', type: 'fill-extrusion', source: 'buildings-gba',
+      minzoom: 12, paint: extrusionPaint,
+      layout: { visibility: 'none' }
+    });
+  } catch (e) {
+    console.warn('GBA building layer unavailable:', e);
+  }
 }
 
 async function loadExposureStats() {
@@ -193,10 +207,9 @@ async function loadExposureStats() {
     const el = document.getElementById('subgrid-stat');
     if (el) {
       el.innerHTML =
-        `Sub-grid: one ERA5 ~28 km cell averages a single wind value over up to ` +
-        `<strong>${s.buildings_per_cell_max.toLocaleString()}</strong> buildings. ` +
-        `Social sensing localises impact to <strong>${s.buildings_within_100m_of_impact.toLocaleString()}</strong> ` +
-        `(${(100 * s.buildings_within_100m_of_impact / s.n_buildings).toFixed(1)}%).`;
+        `Sub-grid: one ~28 km ERA5 cell spans up to ` +
+        `<strong>${s.buildings_per_cell_max.toLocaleString()}</strong> buildings; ` +
+        `<strong>${s.buildings_within_100m_of_impact.toLocaleString()}</strong> lie ≤100 m of a report.`;
     }
   } catch (e) {
     console.error('Failed to load exposure stats:', e);
@@ -243,10 +256,10 @@ function enableWind() {
     windOptions: {
       colorScale: ["#bae6fd", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"],
       velocityScale: 1 / 50,
-      paths: 3000,
-      maxAge: 120,
-      globalAlpha: 0.9,
-      width: 2
+      paths: 800,        // fewer streamlines -> far less clutter (was 3000)
+      maxAge: 90,
+      globalAlpha: 0.85,
+      width: 1.5
     }
   });
   // Insert beneath our data layers so the wind sits just above the ground,
@@ -467,18 +480,24 @@ function updateSidebar(props) {
   else if (props.primary_impact === 'TransportDisruption') badgeClass = 'transport';
   else if (props.primary_impact === 'InjuryDeath') badgeClass = 'injury';
 
-  let sentimentEmoji = '😐';
-  if (props.sentiment_label === 'positive') sentimentEmoji = '😊';
-  if (props.sentiment_label === 'negative') sentimentEmoji = '😡';
+  // Discussion context: each pin is a Reddit submission or a comment within a
+  // thread. Show the record type + parent discussion title and link out to the
+  // full thread, rather than crowding every comment onto the map.
+  const isComment = (props.record_type || '').toLowerCase() === 'comment';
+  const typeLabel = isComment ? '💬 Comment' : '📝 Submission';
+  const threadHtml = (isComment && props.thread_title)
+    ? `<div class="thread-context">${typeLabel} in discussion:<br><em>“${props.thread_title}”</em></div>`
+    : `<div class="thread-context">${typeLabel}</div>`;
+  const redditLink = props.permalink
+    ? `<a class="reddit-link" href="${props.permalink}" target="_blank" rel="noopener">View full discussion on Reddit ↗</a>`
+    : '';
 
   const html = `
     <div class="impact-card">
       <div class="card-header">
         <span class="badge ${badgeClass}">${props.primary_impact || 'Report'}</span>
-        <span class="sentiment ${props.sentiment_label}">
-          ${sentimentEmoji} ${props.sentiment_score ? parseFloat(props.sentiment_score).toFixed(2) : ''}
-        </span>
       </div>
+      ${threadHtml}
       <div class="text-content">"${props.text_excerpt}"</div>
       <div class="meta-info">
         <div><strong>Location:</strong> ${props.location}</div>
@@ -486,6 +505,7 @@ function updateSidebar(props) {
         <div><strong>Phase:</strong> ${props.storm_phase}</div>
         <div><strong>Time UTC:</strong> ${new Date(props.timestamp_utc).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
       </div>
+      ${redditLink}
       <div class="building-analysis">
         <div class="building-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
@@ -493,8 +513,11 @@ function updateSidebar(props) {
         <div class="building-text">
           <h4>Sting-jet exposure</h4>
           <p>
-            850 hPa peak wind <strong>${props.peak_kt != null ? Math.round(props.peak_kt) : '–'} kt</strong>
-            ${props.exposed ? '<span class="exposed-yes">≥48 kt ✓</span>' : ''}<br>
+            Modelled peak wind here: <strong>${props.peak_kt != null ? Math.round(props.peak_kt) : '–'} kt</strong>
+            (ERA5 850 hPa)${props.exposed
+              ? ' — above the 48 kt sting-jet damaging-wind threshold, so this location lay under the modelled damaging-wind swath'
+              : ' — below the 48 kt damaging-wind threshold'}.
+            <span class="wind-note">850 hPa is the sting-jet forcing level (~1.5 km aloft), not the surface gust.</span><br>
             <strong>${props.buildings_500m ?? '–'}</strong> buildings within 500 m
             (<strong>${props.buildings_100m ?? '–'}</strong> within 100 m)
           </p>
@@ -511,7 +534,14 @@ document.getElementById('layer-social').addEventListener('change', (e) => {
   });
 });
 
-document.getElementById('layer-buildings').addEventListener('change', (e) => {
-  const vis = e.target.checked ? 'visible' : 'none';
-  if (map.getLayer('buildings-3d')) map.setLayoutProperty('buildings-3d', 'visibility', vis);
+// Building-source selector: switch between EUBUCCO and GlobalBuildingAtlas
+// (two independent height models on shared OSM footprints), or off.
+document.querySelectorAll('input[name="bld-source"]').forEach((radio) => {
+  radio.addEventListener('change', (e) => {
+    const src = e.target.value;  // 'eubucco' | 'gba' | 'off'
+    if (map.getLayer('buildings-3d'))
+      map.setLayoutProperty('buildings-3d', 'visibility', src === 'eubucco' ? 'visible' : 'none');
+    if (map.getLayer('buildings-gba-3d'))
+      map.setLayoutProperty('buildings-gba-3d', 'visibility', src === 'gba' ? 'visible' : 'none');
+  });
 });
