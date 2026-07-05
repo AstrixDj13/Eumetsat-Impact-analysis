@@ -5,7 +5,7 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --accent: #38bdf8;
   --accent-hover: #0ea5e9;
-  --panel-width: 380px;
+  --panel-width: 460px;  /* wide enough that a full comment shows without scrolling */
 }
 
 * {
@@ -62,9 +62,9 @@ body, html {
 }
 
 .sidebar-header {
-  margin-bottom: 24px;
+  margin-bottom: 12px;
   border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 16px;
+  padding-bottom: 10px;
 }
 
 .sidebar-header h1 {
@@ -88,11 +88,14 @@ body, html {
   line-height: 1.4;
 }
 
-/* Data Container */
+/* Data Container — grows with the report card (no nested scrollbox); when a
+   long comment overflows, the WHOLE sidebar scrolls and the layer controls
+   simply slide down, so the comment is always read in one piece. */
 .data-container {
   flex-grow: 1;
-  overflow-y: auto;
-  margin-bottom: 24px;
+  flex-shrink: 0;
+  overflow-y: visible;
+  margin-bottom: 12px;
   padding-right: 8px;
 }
 
@@ -113,7 +116,7 @@ body, html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  min-height: 340px;
   text-align: center;
   color: #94a3b8;
   opacity: 0.7;
@@ -128,8 +131,8 @@ body, html {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
   animation: slideIn 0.3s ease-out forwards;
 }
 
@@ -173,9 +176,9 @@ body, html {
 
 .text-content {
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #e2e8f0;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   font-style: italic;
   border-left: 3px solid rgba(255,255,255,0.2);
   padding-left: 12px;
@@ -184,10 +187,10 @@ body, html {
 .meta-info {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 5px 8px;
   font-size: 0.8rem;
   color: #94a3b8;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .meta-info strong {
@@ -199,10 +202,10 @@ body, html {
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.3);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .building-icon {
@@ -228,15 +231,15 @@ body, html {
   color: #fff;
 }
 
-/* Layer Controls */
+/* Layer Controls (kept compact so the report/comment frame above gets the space) */
 .layer-controls {
   border-top: 1px solid rgba(255,255,255,0.1);
-  padding-top: 16px;
+  padding-top: 8px;
 }
 
 .layer-controls h3 {
-  font-size: 0.9rem;
-  margin-bottom: 12px;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
   color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -245,23 +248,52 @@ body, html {
 .control {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 0.9rem;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-size: 0.82rem;
   color: #e2e8f0;
   cursor: pointer;
 }
 
 .control input[type="checkbox"] {
   accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   cursor: pointer;
 }
 
 .control input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Building-source selector (EUBUCCO / GlobalBuildingAtlas / off) — single
+   wrapping row to keep the layer panel short */
+.control-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.control-group .control-label {
+  font-weight: 600;
+  color: #e2e8f0;
+  width: 100%;
+}
+.control-group .radio {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.control-group .radio input[type="radio"] {
+  accent-color: var(--accent);
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
 }
 
 /* MapLibre popup custom style */
@@ -449,8 +481,11 @@ body, html {
   border: 1px solid var(--glass-border);
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
 }
 .legend-title { font-weight: 600; margin-bottom: 6px; color: #f8fafc; }
+.legend-divider { height: 1px; background: var(--glass-border); margin: 9px 0 7px; }
 .legend-ramp {
   height: 10px; border-radius: 3px;
   background: linear-gradient(to right, #fee08b, #fdae61, #f46d43, #d73027);
@@ -461,9 +496,16 @@ body, html {
 .sw-red { background: #ff3b30; }
 .sw-pin { background: #F5A623; border-radius: 50%; border: 1.5px solid #fff; }
 
+/* Sidebar: discussion/thread context, Reddit link, wind-proxy note */
+.thread-context { font-size: 12px; color: #cbd5e1; margin: 6px 0 4px; line-height: 1.4; }
+.thread-context em { color: #f8fafc; }
+.reddit-link { display: inline-block; margin: 8px 0 2px; font-size: 12px; color: #7dd3fc; text-decoration: none; }
+.reddit-link:hover { text-decoration: underline; }
+.wind-note { display: block; font-size: 10.5px; color: #94a3b8; margin-top: 3px; font-style: italic; }
+
 /* --- Sidebar info / chart panels (native <details>) --- */
 .info-panel {
-  margin: 10px 16px 0;
+  margin: 8px 0 0;
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   background: rgba(255,255,255,0.03);
@@ -482,6 +524,7 @@ body, html {
 .info-body ul { margin: 6px 0 0; padding-left: 16px; }
 .info-body li { margin-bottom: 5px; }
 
-/* allow the sidebar scroll area to shrink so the chart/caveats panels never clip */
-.data-container { min-height: 0; }
+/* The report/comment frame keeps a generous guaranteed height; if the viewport
+   is short, the whole sidebar scrolls (overflow-y) so nothing clips. */
+.data-container { min-height: 380px; }
 .glass-sidebar { overflow-y: auto; }

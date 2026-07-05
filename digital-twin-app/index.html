@@ -35,9 +35,12 @@
           <label class="control">
             <input type="checkbox" id="layer-era5" disabled> ERA5 Wind
           </label>
-          <label class="control">
-            <input type="checkbox" id="layer-buildings" checked> 3D Buildings (EUBUCCO)
-          </label>
+          <div class="control control-group" id="building-source">
+            <span class="control-label">3D Buildings</span>
+            <label class="radio"><input type="radio" name="bld-source" value="eubucco" checked> EUBUCCO</label>
+            <label class="radio"><input type="radio" name="bld-source" value="gba"> GlobalBuildingAtlas</label>
+            <label class="radio"><input type="radio" name="bld-source" value="off"> Off</label>
+          </div>
           <label class="control">
             <input type="checkbox" id="layer-eumetsat" disabled> EUMETSAT FCI (10–15 UTC)
           </label>
@@ -46,10 +49,10 @@
         <details class="info-panel">
           <summary>ℹ︎ Method &amp; data caveats</summary>
           <div class="info-body">
-            <p><strong>Sources:</strong> Reddit social sensing (92 validated reports), EUMETSAT MTG-FCI L1c, ECMWF ERA5, EUBUCCO v0.2 buildings, ESB Networks.</p>
+            <p><strong>Sources:</strong> Reddit social sensing (385 validated reports), EUMETSAT MTG-FCI L1c, ECMWF ERA5, EUBUCCO v0.2 &amp; GlobalBuildingAtlas buildings, ESB Networks.</p>
             <ul>
               <li>FCI frames are 10:00–15:00 UTC — <em>after</em> Ireland’s 05–07 UTC peak (storm then over Scotland).</li>
-              <li>Building heights are ~94% ML-estimated (EUBUCCO), not surveyed.</li>
+              <li>Building heights are ML-estimated, not surveyed. Two independent models (EUBUCCO, GlobalBuildingAtlas) agree only moderately (r≈0.53, RMSE≈4.8 m, ~4 m offset) — heights are indicative LoD1; the sub-grid exposure result does not depend on exact heights.</li>
               <li>Pins are gazetteer place-centroids, not exact GPS — “buildings within 100 m” is a sub-grid proximity proxy, not confirmed structural damage.</li>
               <li>Buildings shown within 1 km of report locations.</li>
             </ul>
@@ -65,8 +68,16 @@
         <div class="legend-title">Buildings — 850 hPa peak wind</div>
         <div class="legend-ramp"></div>
         <div class="legend-scale"><span>75 kt</span><span>102 kt</span></div>
-        <div class="legend-row"><span class="sw sw-red"></span> ≤100 m from a confirmed impact</div>
-        <div class="legend-row"><span class="sw sw-pin"></span> social impact report (colour = type)</div>
+        <div class="legend-row"><span class="sw sw-red"></span> building ≤100 m from a confirmed impact</div>
+        <div class="legend-divider"></div>
+        <div class="legend-title">Social impact reports — colour by type</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#F5A623"></span> Power outage</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#7ED321"></span> Fallen tree</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#4A90E2"></span> Flooding</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#BD10E0"></span> Roof damage</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#F8E71C"></span> Road blocked</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#50E3C2"></span> Transport disruption</div>
+        <div class="legend-row"><span class="sw sw-pin" style="background:#D0021B"></span> Injury / death</div>
       </div>
 
       <!-- FCI satellite replay control -->

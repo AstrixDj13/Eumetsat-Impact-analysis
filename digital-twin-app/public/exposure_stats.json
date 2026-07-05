@@ -1,14 +1,14 @@
 {
-  "n_buildings": 78102,
-  "n_pins": 92,
+  "n_buildings": 132226,
+  "n_pins": 385,
   "kt_threshold": 48,
   "pins_pct_exposed": 100.0,
-  "pins_peak_kt_median": 86.0,
+  "pins_peak_kt_median": 84.1,
   "buildings_peak_kt_min": 74.8,
   "buildings_peak_kt_max": 102.3,
-  "buildings_within_100m_of_impact": 1097,
-  "subgrid_cells_with_buildings": 25,
-  "buildings_per_cell_median": 2886,
-  "buildings_per_cell_max": 13562,
-  "buildings_500m_median_per_pin": 933
+  "buildings_within_100m_of_impact": 1886,
+  "subgrid_cells_with_buildings": 39,
+  "buildings_per_cell_median": 2863,
+  "buildings_per_cell_max": 22819,
+  "buildings_500m_median_per_pin": 924
 }
