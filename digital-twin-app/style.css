@@ -366,3 +366,122 @@ body, html {
   background: var(--bg-color);
   color: #fff;
 }
+
+/* --- Phase 3: sub-grid stat banner + sting-jet exposure badge --- */
+.subgrid-stat {
+  margin-top: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  background: rgba(253, 174, 97, 0.08);
+  border-left: 3px solid #fdae61;
+  border-radius: 6px;
+}
+.subgrid-stat strong { color: #fde68a; }
+.exposed-yes {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #d73027;
+  border-radius: 4px;
+}
+
+/* --- ESB power-outage readout in the timeline panel --- */
+.esb-readout {
+  margin-left: 16px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #fde68a;
+  white-space: nowrap;
+  background: rgba(253, 174, 97, 0.10);
+  border-radius: 6px;
+  align-self: center;
+}
+.esb-readout strong { color: #fff; font-weight: 700; }
+
+/* --- FCI satellite replay control (top-centre) --- */
+.fci-panel {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 110px); /* centre over the map area, clear of the sidebar */
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: #f8fafc;
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.fci-play-btn {
+  width: 26px; height: 26px;
+  border: none; border-radius: 50%;
+  background: var(--accent); color: #04212e;
+  font-size: 12px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.fci-play-btn:hover { background: var(--accent-hover); }
+.fci-title { color: #bae6fd; font-weight: 600; }
+.fci-time { color: #fde68a; font-variant-numeric: tabular-nums; }
+
+/* --- Map legend (bottom-right) --- */
+.legend {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  z-index: 3;
+  width: 210px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: #e2e8f0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.legend-title { font-weight: 600; margin-bottom: 6px; color: #f8fafc; }
+.legend-ramp {
+  height: 10px; border-radius: 3px;
+  background: linear-gradient(to right, #fee08b, #fdae61, #f46d43, #d73027);
+}
+.legend-scale { display: flex; justify-content: space-between; font-size: 9.5px; color: #94a3b8; margin: 2px 0 8px; }
+.legend-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw-red { background: #ff3b30; }
+.sw-pin { background: #F5A623; border-radius: 50%; border: 1.5px solid #fff; }
+
+/* --- Sidebar info / chart panels (native <details>) --- */
+.info-panel {
+  margin: 10px 16px 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  overflow: hidden;
+}
+.info-panel > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #bae6fd;
+}
+.info-panel > summary::-webkit-details-marker { display: none; }
+.info-body { padding: 4px 12px 12px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+.info-body ul { margin: 6px 0 0; padding-left: 16px; }
+.info-body li { margin-bottom: 5px; }
+
+/* allow the sidebar scroll area to shrink so the chart/caveats panels never clip */
+.data-container { min-height: 0; }
+.glass-sidebar { overflow-y: auto; }

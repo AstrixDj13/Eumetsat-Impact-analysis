@@ -1,0 +1,24 @@
+{
+  "type": "CityJSON",
+  "version": "2.0",
+  "metadata": { "referenceSystem": "https://www.opengis.net/def/crs/EPSG/0/2157" },
+  "transform": { "scale": [1, 1, 1], "translate": [0, 0, 0] },
+  "vertices": [
+    [715000, 734000, 0], [715020, 734000, 0], [715020, 734015, 0], [715000, 734015, 0],
+    [715000, 734000, 12], [715020, 734000, 12], [715020, 734015, 12], [715000, 734015, 12]
+  ],
+  "CityObjects": {
+    "Bldg_TCD_1": {
+      "type": "Building",
+      "attributes": { "measuredHeight": 12.0, "function": "residential", "storeysAboveGround": 4 },
+      "geometry": [{
+        "type": "Solid",
+        "lod": "1",
+        "boundaries": [[
+          [[0, 3, 2, 1]], [[4, 5, 6, 7]], [[0, 1, 5, 4]],
+          [[1, 2, 6, 5]], [[2, 3, 7, 6]], [[3, 0, 4, 7]]
+        ]]
+      }]
+    }
+  }
+}
