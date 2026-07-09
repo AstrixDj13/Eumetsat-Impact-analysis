@@ -5,4 +5,9 @@ import { defineConfig } from 'vite';
 // fetches use import.meta.env.BASE_URL via the asset() helper in main.js.
 export default defineConfig({
   base: './',
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3000'
+    }
+  }
 });

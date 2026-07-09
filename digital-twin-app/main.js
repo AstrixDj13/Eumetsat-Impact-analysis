@@ -2,6 +2,9 @@ import './style.css'
 import maplibregl from 'maplibre-gl';
 import * as turf from '@turf/turf';
 import { WindLayer } from '@sakitam-gis/mapbox-wind';
+import { initChatbox } from './chat.js';
+
+initChatbox();
 
 // Resolve asset paths against Vite's base URL so the app works at the dev
 // root and under a GitHub Pages project subpath (base: './').
