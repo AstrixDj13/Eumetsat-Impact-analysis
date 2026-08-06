@@ -9,6 +9,8 @@
     <link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet" />
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Marked for Markdown Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   </head>
   <body>
     <div id="app">
@@ -109,8 +111,17 @@
     <!-- AI Chatbox -->
     <div id="ai-chatbox" class="ai-chatbox">
       <div class="chat-header">
-        <h3>Gemini Digital Twin Assistant</h3>
-        <button id="chat-toggle" class="chat-toggle">-</button>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>Digital Twin Assistant</h3>
+          <button id="chat-toggle" class="chat-toggle">-</button>
+        </div>
+        <div style="margin-top: 5px;">
+          <select id="llm-provider" class="styled-select" style="width: 100%; font-size: 0.9em;">
+            <option value="gemini">Gemini (Google)</option>
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+          </select>
+        </div>
       </div>
       <div id="chat-messages" class="chat-messages">
         <div class="message ai-message">Hello! I'm your digital twin assistant. Ask me about Storm Eowyn, ESB outages, or social impact reports!</div>

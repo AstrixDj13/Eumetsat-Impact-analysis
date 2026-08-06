@@ -6,8 +6,9 @@ export function initChatbox() {
   const chatInput = document.getElementById('chat-input');
   const chatSendBtn = document.getElementById('chat-send');
   const chatMessages = document.getElementById('chat-messages');
+  const llmProvider = document.getElementById('llm-provider');
 
-  if (!chatbox || !chatInput || !chatSendBtn || !chatMessages) return;
+  if (!chatbox || !chatInput || !chatSendBtn || !chatMessages || !llmProvider) return;
 
   chatToggle.addEventListener('click', () => {
     chatbox.classList.toggle('minimized');
@@ -32,10 +33,11 @@ export function initChatbox() {
 
     try {
       // Send to backend
+      const provider = llmProvider.value;
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: chatHistory })
+        body: JSON.stringify({ message: text, history: chatHistory, provider })
       });
 
       if (!response.ok) {
@@ -70,9 +72,10 @@ export function initChatbox() {
     div.className = `message ${className}`;
     if (id) div.id = id;
     
-    // Very simple markdown-to-html for bolding and links if needed
-    // For now, just plain text with line breaks
-    div.innerHTML = text.replace(/\\n/g, '<br>');
+    // Use marked to parse Markdown into HTML
+    // (We also replace explicit \n with newlines just in case the JSON stringified them)
+    const processedText = text.replace(/\\n/g, '\n');
+    div.innerHTML = marked.parse(processedText);
     
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;

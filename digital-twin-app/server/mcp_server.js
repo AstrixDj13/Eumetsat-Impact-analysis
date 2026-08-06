@@ -38,7 +38,16 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_social_power",
-        description: "Get the social sensing power impact data",
+        description: "Get the social sensing power impact time-series data",
+        inputSchema: {
+          type: "object",
+          properties: {},
+          required: [],
+        },
+      },
+      {
+        name: "get_social_geo",
+        description: "Get the full geographic social sensing data (GeoJSON) with coordinates, impact types, text excerpts, and building exposure",
         inputSchema: {
           type: "object",
           properties: {},
@@ -73,6 +82,17 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (request.params.name === "get_social_power") {
     try {
       const data = await fs.readFile(path.join(publicDir, "social_power.json"), "utf8");
+      return {
+        content: [{ type: "text", text: data }],
+      };
+    } catch (e) {
+      return { content: [{ type: "text", text: `Error: ${e.message}` }] };
+    }
+  }
+
+  if (request.params.name === "get_social_geo") {
+    try {
+      const data = await fs.readFile(path.join(publicDir, "storm_eowyn_digital_twin.geojson"), "utf8");
       return {
         content: [{ type: "text", text: data }],
       };
