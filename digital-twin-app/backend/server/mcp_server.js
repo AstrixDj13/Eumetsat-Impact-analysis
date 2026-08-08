@@ -7,10 +7,19 @@ import {
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
+import pkg from "pg";
+import dotenv from "dotenv";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const publicDir = path.join(__dirname, "..", "public");
+const dataDir = path.join(__dirname, "..", "data");
+
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
+const { Pool } = pkg;
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 
 const server = new Server(
   {
@@ -70,9 +79,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (request.params.name === "get_esb_outages") {
     try {
-      const data = await fs.readFile(path.join(publicDir, "esb_outage.json"), "utf8");
+      const res = await pool.query("SELECT esb_outage_data FROM storm_metadata WHERE storm_id = 'eowyn'");
       return {
-        content: [{ type: "text", text: data }],
+        content: [{ type: "text", text: JSON.stringify(res.rows[0]?.esb_outage_data || []) }],
       };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e.message}` }] };
@@ -81,9 +90,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   if (request.params.name === "get_social_power") {
     try {
-      const data = await fs.readFile(path.join(publicDir, "social_power.json"), "utf8");
+      const res = await pool.query("SELECT social_power_data FROM storm_metadata WHERE storm_id = 'eowyn'");
       return {
-        content: [{ type: "text", text: data }],
+        content: [{ type: "text", text: JSON.stringify(res.rows[0]?.social_power_data || []) }],
       };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e.message}` }] };
@@ -92,9 +101,24 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   if (request.params.name === "get_social_geo") {
     try {
-      const data = await fs.readFile(path.join(publicDir, "storm_eowyn_digital_twin.geojson"), "utf8");
+      const result = await pool.query(`
+        SELECT jsonb_build_object(
+          'type',     'FeatureCollection',
+          'features', jsonb_agg(features.feature)
+        ) as geojson
+        FROM (
+          SELECT jsonb_build_object(
+            'type',       'Feature',
+            'id',         id,
+            'geometry',   ST_AsGeoJSON(geom)::jsonb,
+            'properties', properties
+          ) as feature
+          FROM social_impacts
+          WHERE storm_id = 'eowyn'
+        ) features;
+      `);
       return {
-        content: [{ type: "text", text: data }],
+        content: [{ type: "text", text: JSON.stringify(result.rows[0]?.geojson || { type: 'FeatureCollection', features: [] }) }],
       };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e.message}` }] };

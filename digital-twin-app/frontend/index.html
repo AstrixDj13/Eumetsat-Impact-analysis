@@ -17,8 +17,13 @@
       <!-- Sidebar for real-time info -->
       <aside class="glass-sidebar" id="sidebar">
         <header class="sidebar-header">
-          <h1>Storm Eowyn<br><span class="subtitle">Digital Twin</span></h1>
-          <p class="desc">Real-time impact monitoring based on EUMETSAT & social data.</p>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h1>Storm Eowyn<br><span class="subtitle">Digital Twin</span></h1>
+              <p class="desc">Real-time impact monitoring based on EUMETSAT & social data.</p>
+            </div>
+            <button id="sidebar-toggle" class="panel-toggle">-</button>
+          </div>
           <p class="subgrid-stat" id="subgrid-stat"></p>
         </header>
 
@@ -67,7 +72,10 @@
 
       <!-- Legend -->
       <div class="legend" id="legend">
-        <div class="legend-title">Buildings — 850 hPa peak wind</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div class="legend-title" style="margin-bottom: 0;">Buildings — 850 hPa</div>
+          <button id="legend-toggle" class="panel-toggle">-</button>
+        </div>
         <div class="legend-ramp"></div>
         <div class="legend-scale"><span>75 kt</span><span>102 kt</span></div>
         <div class="legend-row"><span class="sw sw-red"></span> building ≤100 m from a confirmed impact</div>
@@ -91,6 +99,7 @@
 
       <!-- Timeline Panel -->
       <div class="timeline-panel" id="timeline-panel" style="display: none;">
+        <button id="timeline-toggle" class="panel-toggle timeline-toggle-btn">-</button>
         <div class="timeline-header">
           <button id="play-pause-btn" class="play-btn">
             <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -113,7 +122,7 @@
       <div class="chat-header">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <h3>Digital Twin Assistant</h3>
-          <button id="chat-toggle" class="chat-toggle">-</button>
+          <button id="chat-toggle" class="panel-toggle">-</button>
         </div>
         <div style="margin-top: 5px;">
           <select id="llm-provider" class="styled-select" style="width: 100%; font-size: 0.9em;">

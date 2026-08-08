@@ -9,8 +9,15 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import path from "path";
 import { fileURLToPath } from "url";
+import pkg from "pg";
 
 dotenv.config();
+
+const { Pool } = pkg;
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,6 +55,66 @@ async function setupMcpClient() {
 }
 
 setupMcpClient().catch(console.error);
+
+app.get("/api/storms/:id/metadata", async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM storm_metadata WHERE storm_id = $1', [req.params.id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: "Not found" });
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
+
+app.get("/api/storms/:id/social-impacts", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT jsonb_build_object(
+        'type',     'FeatureCollection',
+        'features', jsonb_agg(features.feature)
+      ) as geojson
+      FROM (
+        SELECT jsonb_build_object(
+          'type',       'Feature',
+          'id',         id,
+          'geometry',   ST_AsGeoJSON(geom)::jsonb,
+          'properties', properties
+        ) as feature
+        FROM social_impacts
+        WHERE storm_id = $1
+      ) features;
+    `, [req.params.id]);
+    res.json(result.rows[0]?.geojson || { type: 'FeatureCollection', features: [] });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
+
+app.get("/api/storms/:id/buildings", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT jsonb_build_object(
+        'type',     'FeatureCollection',
+        'features', jsonb_agg(features.feature)
+      ) as geojson
+      FROM (
+        SELECT jsonb_build_object(
+          'type',       'Feature',
+          'geometry',   ST_AsGeoJSON(geom)::jsonb,
+          'properties', properties
+        ) as feature
+        FROM buildings
+        WHERE storm_id = $1
+      ) features;
+    `, [req.params.id]);
+    res.json(result.rows[0]?.geojson || { type: 'FeatureCollection', features: [] });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
 
 app.post("/api/chat", async (req, res) => {
   try {

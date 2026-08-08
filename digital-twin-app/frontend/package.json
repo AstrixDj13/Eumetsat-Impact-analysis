@@ -1,0 +1,19 @@
+{
+  "name": "digital-twin-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  },
+  "dependencies": {
+    "@sakitam-gis/mapbox-wind": "^1.1.2",
+    "@turf/turf": "^7.3.5",
+    "maplibre-gl": "^4.7.1"
+  }
+}

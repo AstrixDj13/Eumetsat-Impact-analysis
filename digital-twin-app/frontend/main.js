@@ -39,7 +39,7 @@ map.addControl(new maplibregl.NavigationControl(), 'top-right');
 map.on('load', async () => {
   // Fetch full GeoJSON into memory
   try {
-    const geoRes = await fetch(asset('storm_eowyn_digital_twin.geojson'));
+    const geoRes = await fetch('/api/storms/eowyn/social-impacts');
     window.fullGeojson = await geoRes.json();
   } catch (e) {
     console.error("Failed to load geojson:", e);
@@ -161,7 +161,7 @@ map.on('load', async () => {
 async function addBuildings() {
   let data;
   try {
-    const res = await fetch(asset('buildings.geojson'));
+    const res = await fetch('/api/storms/eowyn/buildings');
     data = await res.json();
   } catch (e) {
     console.error('Failed to load buildings:', e);
@@ -290,8 +290,8 @@ function disableWind() {
 // --- ESB Networks power-outage time series --------------------------------
 async function loadESB() {
   try {
-    const j = await (await fetch(asset('esb_outage.json'))).json();
-    esbData = j.series || j;
+    const j = await (await fetch('/api/storms/eowyn/metadata')).json();
+    esbData = j.esb_outage_data;
   } catch (e) {
     console.error('Failed to load ESB data:', e);
   }
@@ -548,3 +548,19 @@ document.querySelectorAll('input[name="bld-source"]').forEach((radio) => {
       map.setLayoutProperty('buildings-gba-3d', 'visibility', src === 'gba' ? 'visible' : 'none');
   });
 });
+
+// --- UI Panel Toggle Logic ------------------------------------------------
+const togglePanel = (btnId, panelId) => {
+  const btn = document.getElementById(btnId);
+  const panel = document.getElementById(panelId);
+  if (btn && panel) {
+    btn.addEventListener('click', () => {
+      panel.classList.toggle('minimized');
+      btn.textContent = panel.classList.contains('minimized') ? '+' : '-';
+    });
+  }
+};
+
+togglePanel('sidebar-toggle', 'sidebar');
+togglePanel('timeline-toggle', 'timeline-panel');
+togglePanel('legend-toggle', 'legend');
