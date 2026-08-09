@@ -56,7 +56,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_social_geo",
-        description: "Get the full geographic social sensing data (GeoJSON) with coordinates, impact types, text excerpts, and building exposure",
+        description: "Get the geographic social sensing data summary with locations, impact types, text excerpts, and building exposure",
         inputSchema: {
           type: "object",
           properties: {},
@@ -102,23 +102,22 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (request.params.name === "get_social_geo") {
     try {
       const result = await pool.query(`
-        SELECT jsonb_build_object(
-          'type',     'FeatureCollection',
-          'features', jsonb_agg(features.feature)
-        ) as geojson
-        FROM (
-          SELECT jsonb_build_object(
-            'type',       'Feature',
-            'id',         id,
-            'geometry',   ST_AsGeoJSON(geom)::jsonb,
-            'properties', properties
-          ) as feature
-          FROM social_impacts
-          WHERE storm_id = 'eowyn'
-        ) features;
+        SELECT properties->>'location' as location,
+               properties->>'primary_impact' as impact,
+               properties->>'text_excerpt' as text,
+               properties->>'buildings_500m' as exposure
+        FROM social_impacts
+        WHERE storm_id = 'eowyn'
       `);
+      
+      const summary = result.rows.map(r => {
+        const cleanText = (r.text || "").replace(/\n/g, ' ');
+        const truncText = cleanText.length > 150 ? cleanText.substring(0, 150) + '...' : cleanText;
+        return `Location: ${r.location || 'Unknown'} | Impact: ${r.impact} | Exposure: ${r.exposure} | Text: "${truncText}"`;
+      }).join('\n');
+
       return {
-        content: [{ type: "text", text: JSON.stringify(result.rows[0]?.geojson || { type: 'FeatureCollection', features: [] }) }],
+        content: [{ type: "text", text: summary }],
       };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e.message}` }] };
