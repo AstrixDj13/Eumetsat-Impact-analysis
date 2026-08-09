@@ -14,7 +14,26 @@
   </head>
   <body>
     <div id="app">
-      <!-- Sidebar for real-time info -->
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <!-- Mobile Drawer Container -->
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-drawer-header">
+          <h2>Menu</h2>
+          <select id="mobile-panel-selector" class="styled-select mobile-panel-selector">
+            <option value="sidebar">Info & Layers</option>
+            <option value="ai-chatbox">AI Assistant</option>
+            <option value="timeline-fci">Timeline & Satellites</option>
+            <option value="legend">Legend</option>
+          </select>
+          <button id="mobile-drawer-close" class="mobile-menu-toggle" style="display:none; position:relative; right:0; top:0; background:transparent; border:none; color:white;">✕</button>
+        </div>
+
+        <div class="mobile-drawer-content">
+          <!-- Sidebar for real-time info -->
       <aside class="glass-sidebar" id="sidebar">
         <header class="sidebar-header">
           <div style="display: flex; justify-content: space-between; align-items: flex-start;">
@@ -140,7 +159,9 @@
         <button id="chat-send">Send</button>
       </div>
     </div>
-    
+        </div> <!-- End .mobile-drawer-content -->
+      </div> <!-- End #mobile-drawer -->
+      
     <script type="module" src="/main.js"></script>
   </body>
 </html>

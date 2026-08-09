@@ -619,3 +619,145 @@ body, html {
   display: none;
 }
 
+/* =========================================
+   MOBILE UI OPTIMIZATION (max-width: 768px)
+   ========================================= */
+
+/* Hide mobile elements on desktop */
+.mobile-menu-toggle {
+  display: none;
+}
+.mobile-drawer-header {
+  display: none;
+}
+.mobile-drawer, .mobile-drawer-content {
+  display: contents; /* Let desktop panels float normally */
+}
+
+@media (max-width: 768px) {
+  /* The menu toggle button */
+  .mobile-menu-toggle {
+    display: flex;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  #mobile-drawer-close {
+    position: static !important;
+    background: transparent !important;
+    color: white !important;
+    box-shadow: none !important;
+    padding: 0;
+  }
+  
+  /* The Drawer itself */
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    max-width: 90vw;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 1001; /* Above everything */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    border-right: 1px solid var(--glass-border);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.6);
+  }
+  
+  .mobile-drawer.open {
+    transform: translateX(0);
+  }
+  
+  .mobile-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.3);
+  }
+  .mobile-drawer-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+    display: none; /* Keep it compact, just use selector */
+  }
+  
+  .mobile-panel-selector {
+    flex-grow: 1;
+    margin-right: 15px;
+  }
+  
+  .mobile-drawer-content {
+    display: flex;
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Reset all panels to fill the drawer and remove absolute positioning */
+  .glass-sidebar, .timeline-panel, .legend, .ai-chatbox, .fci-panel {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    display: none !important; /* Hidden by default, JS will show the selected one */
+  }
+  
+  /* When a panel is active in mobile view */
+  .mobile-drawer-content .active-panel {
+    display: flex !important;
+    flex-direction: column;
+  }
+  
+  /* Fix specific panel layouts that were flex rows */
+  .timeline-panel.active-panel {
+    padding: 15px !important;
+    overflow-y: auto;
+  }
+  .timeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .timeline-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+  
+  .fci-panel.active-panel {
+    padding: 15px !important;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .legend.active-panel {
+    padding: 15px !important;
+    overflow-y: auto;
+  }
+}
