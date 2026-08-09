@@ -38,7 +38,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
     tools: [
       {
         name: "get_esb_outages",
-        description: "Get the ESB power outage data for Storm Eowyn",
+        description: "Get the national time-series data for ESB power outages during Storm Eowyn (Not location-wise)",
         inputSchema: {
           type: "object",
           properties: {},
@@ -47,7 +47,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_social_power",
-        description: "Get the social sensing power impact time-series data",
+        description: "Get the national time-series data for social sensing power impacts (Not location-wise)",
         inputSchema: {
           type: "object",
           properties: {},
@@ -56,7 +56,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_social_geo",
-        description: "Get the full geographic social sensing data (GeoJSON) with coordinates, impact types, text excerpts, and building exposure",
+        description: "Get the location-wise data and geographic summary for power outages, structural damage, and other impacts.",
         inputSchema: {
           type: "object",
           properties: {},
