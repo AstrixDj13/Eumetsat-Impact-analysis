@@ -38,6 +38,7 @@ async function setupMcpClient() {
   const transport = new StdioClientTransport({
     command: "node",
     args: [path.join(__dirname, "mcp_server.js")],
+    env: process.env
   });
 
   mcpClient = new Client(
@@ -65,6 +66,16 @@ app.get("/api/health", async (req, res) => {
     res.json({ status: "ok", message: "Connected to Neon database successfully!" });
   } catch (err) {
     res.status(500).json({ status: "error", message: err.message });
+  }
+});
+
+app.get("/api/test-geo", async (req, res) => {
+  try {
+    if (!mcpClient) return res.status(500).json({ error: "MCP not initialized" });
+    const result = await mcpClient.callTool({ name: "get_social_geo", arguments: {} });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message, stack: err.stack });
   }
 });
 
