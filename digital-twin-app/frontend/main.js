@@ -10,6 +10,7 @@ initChatbox();
 // root and under a GitHub Pages project subpath (base: './').
 const BASE = import.meta.env.BASE_URL;
 const asset = (p) => BASE + String(p).replace(/^\//, '');
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 window.fullGeojson = null;
 let era5Data = null;
@@ -39,7 +40,7 @@ map.addControl(new maplibregl.NavigationControl(), 'top-right');
 map.on('load', async () => {
   // Fetch full GeoJSON into memory
   try {
-    const geoRes = await fetch('/api/storms/eowyn/social-impacts');
+    const geoRes = await fetch(`${API_URL}/api/storms/eowyn/social-impacts`);
     window.fullGeojson = await geoRes.json();
   } catch (e) {
     console.error("Failed to load geojson:", e);
@@ -161,7 +162,7 @@ map.on('load', async () => {
 async function addBuildings() {
   let data;
   try {
-    const res = await fetch('/api/storms/eowyn/buildings');
+    const res = await fetch(`${API_URL}/api/storms/eowyn/buildings`);
     data = await res.json();
   } catch (e) {
     console.error('Failed to load buildings:', e);
@@ -290,7 +291,7 @@ function disableWind() {
 // --- ESB Networks power-outage time series --------------------------------
 async function loadESB() {
   try {
-    const j = await (await fetch('/api/storms/eowyn/metadata')).json();
+    const j = await (await fetch(`${API_URL}/api/storms/eowyn/metadata`)).json();
     esbData = j.esb_outage_data;
   } catch (e) {
     console.error('Failed to load ESB data:', e);
