@@ -56,6 +56,18 @@ async function setupMcpClient() {
 
 setupMcpClient().catch(console.error);
 
+app.get("/api/health", async (req, res) => {
+  try {
+    if (!process.env.DATABASE_URL) {
+      return res.status(500).json({ status: "error", message: "DATABASE_URL is missing in environment variables!" });
+    }
+    await pool.query('SELECT 1');
+    res.json({ status: "ok", message: "Connected to Neon database successfully!" });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+});
+
 app.get("/api/storms/:id/metadata", async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM storm_metadata WHERE storm_id = $1', [req.params.id]);
