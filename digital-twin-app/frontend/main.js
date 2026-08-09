@@ -565,3 +565,58 @@ const togglePanel = (btnId, panelId) => {
 togglePanel('sidebar-toggle', 'sidebar');
 togglePanel('timeline-toggle', 'timeline-panel');
 togglePanel('legend-toggle', 'legend');
+
+// ==========================================
+// MOBILE UI LOGIC
+// ==========================================
+
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+const mobileDrawer = document.getElementById('mobile-drawer');
+const mobilePanelSelector = document.getElementById('mobile-panel-selector');
+
+if (mobileMenuToggle && mobileDrawer && mobilePanelSelector) {
+  // Toggle Drawer
+  const toggleDrawer = () => {
+    mobileDrawer.classList.toggle('open');
+  };
+  
+  mobileMenuToggle.addEventListener('click', toggleDrawer);
+  if(mobileDrawerClose) mobileDrawerClose.addEventListener('click', toggleDrawer);
+
+  // Tab switching logic
+  const updateMobileView = () => {
+    if (window.innerWidth > 768) {
+      // Desktop: remove active-panel classes to ensure normal desktop flow
+      document.querySelectorAll('.mobile-drawer-content > *').forEach(el => {
+        el.classList.remove('active-panel');
+      });
+      return;
+    }
+
+    // Mobile: Show only the selected panel
+    const selected = mobilePanelSelector.value;
+    
+    // Hide all
+    document.getElementById('sidebar').classList.remove('active-panel');
+    document.getElementById('ai-chatbox').classList.remove('active-panel');
+    document.getElementById('timeline-panel').classList.remove('active-panel');
+    document.getElementById('fci-panel').classList.remove('active-panel');
+    document.getElementById('legend').classList.remove('active-panel');
+    
+    // Show selected
+    if (selected === 'sidebar') document.getElementById('sidebar').classList.add('active-panel');
+    if (selected === 'ai-chatbox') document.getElementById('ai-chatbox').classList.add('active-panel');
+    if (selected === 'timeline-fci') {
+      document.getElementById('timeline-panel').classList.add('active-panel');
+      document.getElementById('fci-panel').classList.add('active-panel');
+    }
+    if (selected === 'legend') document.getElementById('legend').classList.add('active-panel');
+  };
+
+  mobilePanelSelector.addEventListener('change', updateMobileView);
+  window.addEventListener('resize', updateMobileView);
+  
+  // Initial run
+  updateMobileView();
+}
