@@ -9,5 +9,12 @@ data/
 neon_db_creds.txt
 
 # Frontend data (now served from database)
-digital-twin-app/frontend/public/*.json
-digital-twin-app/frontend/public/*.geojson
+digital-twin-app/frontend/public/buildings.geojson
+digital-twin-app/frontend/public/storm_eowyn_digital_twin.geojson
+digital-twin-app/frontend/public/social_power.json
+digital-twin-app/frontend/public/esb_outage.json
+digital-twin-app/frontend/public/era5_wind.json
+digital-twin-app/frontend/public/buildings_gba.geojson
+digital-twin-app/frontend/public/exposure_stats.json
+digital-twin-app/frontend/public/fci_overlays.json
+digital-twin-app/frontend/public/height_crosscheck.json

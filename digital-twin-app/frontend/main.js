@@ -193,7 +193,7 @@ async function addBuildings() {
   // ML height model (~4 m lower on median), so toggling visualises height-model
   // disagreement. Hidden by default; the building-source selector switches it on.
   try {
-    const gba = await (await fetch(asset('buildings_gba.geojson'))).json();
+    const gba = await (await fetch(`${API_URL}/api/assets/json/buildings_gba.geojson`)).json();
     map.addSource('buildings-gba', { type: 'geojson', data: gba });
     map.addLayer({
       id: 'buildings-gba-3d', type: 'fill-extrusion', source: 'buildings-gba',
@@ -207,7 +207,7 @@ async function addBuildings() {
 
 async function loadExposureStats() {
   try {
-    const s = await (await fetch(asset('exposure_stats.json'))).json();
+    const s = await (await fetch(`${API_URL}/api/assets/json/exposure_stats.json`)).json();
     const el = document.getElementById('subgrid-stat');
     if (el) {
       el.innerHTML =
@@ -222,7 +222,7 @@ async function loadExposureStats() {
 
 async function loadERA5Data() {
   try {
-    const res = await fetch(asset('era5_wind.json'));
+    const res = await fetch(`${API_URL}/api/assets/json/era5_wind.json`);
     era5Data = await res.json();
     
     // Group keys by date
@@ -313,7 +313,7 @@ function updateEsb(ms) {
 // --- EUMETSAT MTG-FCI natural-colour overlay (looping replay) --------------
 async function loadFCI() {
   try {
-    fciMeta = await (await fetch(asset('fci_overlays.json'))).json();
+    fciMeta = await (await fetch(`${API_URL}/api/assets/json/fci_overlays.json`)).json();
   } catch (e) { return; }
   if (!fciMeta || !fciMeta.frames || !fciMeta.frames.length) return;
   const cb = document.getElementById('layer-eumetsat');

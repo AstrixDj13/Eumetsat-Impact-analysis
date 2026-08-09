@@ -116,6 +116,17 @@ app.get("/api/storms/:id/buildings", async (req, res) => {
   }
 });
 
+app.get("/api/assets/json/:id", async (req, res) => {
+  try {
+    const result = await pool.query('SELECT data FROM static_json WHERE id = $1', [req.params.id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: "Asset not found" });
+    res.json(result.rows[0].data);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
+
 app.post("/api/chat", async (req, res) => {
   try {
     const { message, history = [], provider = 'gemini' } = req.body;
